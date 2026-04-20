@@ -29,7 +29,7 @@ This project is ideal for job seekers who:
 
 Before you begin, ensure you have the following installed and configured:
 
-1.  **Gemini CLI / Claude:** You'll need access to an AI CLI tool. Gemini CLI is recommended for this setup, but other compatible AI agents can be used. Follow their respective installation and configuration guides.
+1.  **AI CLI Tool:** You'll need access to either Gemini CLI or Claude. Follow their respective installation and configuration guides.
     *   **Gemini CLI Setup:** [Link to Gemini CLI setup instructions - *User needs to provide this*]
     *   **Claude Setup:** [Link to Claude setup instructions - *User needs to provide this*]
 2.  **Obsidian:** A free, powerful knowledge management application. Download it from [obsidian.md](https://obsidian.md/).
@@ -44,16 +44,16 @@ Follow these steps to set up your Career Companion:
 1.  **Clone the Repository:**
     ```bash
     git clone [URL of this repository]
-    cd Shared_Career_Companion
+    cd AI_Career_Companion
     ```
     *(Replace `[URL of this repository]` with the actual Git URL)*
 
 2.  **Open in Obsidian:**
     *   Launch Obsidian.
-    *   Click "Open another vault" and select the `Shared_Career_Companion` folder you just cloned.
+    *   Click "Open another vault" and select the `AI_Career_Companion` folder you just cloned.
 
 3.  **Configure AI CLI & Persona:**
-    *   **Initiate Interactive Setup:** Open `GEMINI_TEMPLATE.md` (or `CLAUDE_TEMPLATE.md` if using Claude). Follow the instructions to initiate an AI-guided setup interview by prompting your AI CLI (e.g., "Help me set up The Career Companion. I want to define my professional persona and configure the templates for my job search.").
+    *   **Initiate Interactive Setup:** Open `GEMINI.md` (or `CLAUDE.md` if using Claude). Follow the instructions to initiate an AI-guided setup interview by prompting your AI CLI (e.g., "Help me set up The Career Companion. I want to define my professional persona and configure the templates for my job search.").
     *   **AI Will Guide You Through:**
         *   **Personal Information:** Your name, preferred AI CLI, and primary career goal.
         *   **Persona Definition:** An interview to help you articulate your professional identity (strengths, values, aspirations, work style).
@@ -83,6 +83,75 @@ Follow these steps to set up your Career Companion:
 ## 🎬 Workflow Walkthrough
 
 This section outlines the typical process of using The Career Companion for a new job application.
+
+### Workflow Diagram
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ 1. Find JD                                                  │
+│    (Paste into AI CLI)                                      │
+└────────────────┬────────────────────────────────────────────┘
+                 │
+                 ▼
+┌─────────────────────────────────────────────────────────────┐
+│ 2. Intake Job Description                                   │
+│    AI extracts metadata & creates Job_Analysis.md           │
+│    Status: 📋 Intake Complete                               │
+└────────────────┬────────────────────────────────────────────┘
+                 │
+                 ▼
+┌─────────────────────────────────────────────────────────────┐
+│ 3. Skills Check (Go/No-Go)                                  │
+│    AI compares JD requirements vs your skills               │
+│    Status: 🟡 Skills Approved OR ❌ Not a Good Fit          │
+└────────────────┬────────────────────────────────────────────┘
+                 │
+      ┌──────────┴──────────┐
+      │                     │
+      ▼ GO                  ▼ NO-GO
+   Continue            Skip application
+      │                     │
+      ▼                     └─→ End
+┌─────────────────────────────────────────────────────────────┐
+│ 4. Tailor Resume & Cover Letter                             │
+│    AI customizes to JD, optimizes for ATS                   │
+│    Status: 🟢 Resume Ready                                  │
+└────────────────┬────────────────────────────────────────────┘
+                 │
+                 ▼
+┌─────────────────────────────────────────────────────────────┐
+│ 5. ATS Evaluation                                           │
+│    AI predicts ATS pass rate using keyword matching         │
+│    Status: ✅ PASS | ⚠️ BORDERLINE | ❌ FAIL                │
+└────────────────┬────────────────────────────────────────────┘
+                 │
+      ┌──────────┼──────────┐
+      │          │          │
+      ▼          ▼          ▼
+    PASS    BORDERLINE    FAIL
+      │          │          │
+      │          └────┬─────┘
+      │               │
+      │          (Loop up to 3x
+      │           to optimize)
+      │               │
+      └───────┬───────┘
+              │
+              ▼
+┌─────────────────────────────────────────────────────────────┐
+│ 6. You Submit Application                                   │
+│    Update status to 🔵 Applied + follow_up_date             │
+└────────────────┬────────────────────────────────────────────┘
+                 │
+                 ▼
+┌─────────────────────────────────────────────────────────────┐
+│ 7. Follow-up & Interview Tracking                           │
+│    Use follow-up templates, track status changes            │
+│    Statuses: ⏳ Awaiting | 🟣 Recruiter | 👤 Phone Screen   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
 
 ### Step 1: Intake a New Job Description (JD)
 
@@ -125,10 +194,10 @@ This section outlines the typical process of using The Career Companion for a ne
 *   **`Career_Portfolio_Master/`**: Your central hub for master documents like skills, status legend, and resume templates.
 *   **`_templates/`**: Holds generic templates for files like `Job_Analysis.md`.
 *   **`Applications/`**: Where you'll manage individual job applications, each with its own analysis file.
-*   **`GEMINI_TEMPLATE.md` / `CLAUDE_TEMPLATE.md`**: Your AI CLI configuration files.
+*   **`GEMINI.md` / `CLAUDE.md`**: Your AI CLI configuration files.
 *   **`SHARED_PROTOCOL.md`**: The foundational rules for working with AI agents.
 *   **`REFERENCES.md`**: An index of all project documents.
-*   **`Extracted_STAR_Stories_TEMPLATE.md`**: For building your behavioral story bank.
+*   **`Career_Portfolio_Master/Extracted_STAR_Stories_Master.md`**: For building your behavioral story bank.
 *   **`skills/`**: Contains the AI-powered workflows.
 
 ---
@@ -136,7 +205,7 @@ This section outlines the typical process of using The Career Companion for a ne
 ## 💡 Customization Guide
 
 1.  **AI CLI Configuration:**
-    *   Open `GEMINI_TEMPLATE.md` (or `CLAUDE_TEMPLATE.md`).
+    *   Open `GEMINI.md` (or `CLAUDE.md`).
     *   Follow the instructions within this file and the "Interactive Setup Assistant" section of this README to configure your AI CLI and define your professional persona.
 2.  **Master Resume Template:**
     *   Open `Career_Portfolio_Master/Master_Resume.md`.
@@ -144,8 +213,8 @@ This section outlines the typical process of using The Career Companion for a ne
 3.  **Master Skills Template:**
     *   Open `Career_Portfolio_Master/Skills_Master.md`.
     *   Fill in your Expert, Evolving, and Hard No skills. Define your preferred titles, salary, and strategic framing.
-4.  **STAR Stories Template:**
-    *   Open `Extracted_STAR_Stories_TEMPLATE.md`.
+4.  **STAR Stories Master:**
+    *   Open `Career_Portfolio_Master/Extracted_STAR_Stories_Master.md`.
     *   Populate each STAR story section with your own experiences, ensuring measurable results.
 5.  **Job Analysis Template:**
     *   When you analyze a new JD, copy `_templates/Job_Analysis_TEMPLATE.md` to `Applications/{COMPANY_SLUG}/Job_Analysis.md` and fill in the details.
@@ -168,11 +237,16 @@ To make your initial setup as smooth as possible, we've automated the onboarding
 - `convert-resume`: Export your Markdown resume to a professional `.docx` file.
 
 ## 📄 Resume Conversion
-This project includes a Python script to convert your tailored Markdown resumes to professional Microsoft Word (DOCX) files.
+This project includes Python scripts to convert your tailored Markdown resumes to professional Microsoft Word (DOCX) files, and vice versa.
 
-**Prerequisites:**
-1. Install requirements: `pip install -r requirements.txt`
-2. Install [Pandoc](https://pandoc.org/installing.html) on your system.
+**Available Scripts:**
+- `scripts/convert_resumes.py` — Converts Markdown to DOCX (recommended)
+- `scripts/convert_docx_to_md.py` — Converts DOCX back to Markdown
+- `scripts/convert-resume.py` — Legacy script (requires Pandoc)
+
+**Setup:**
+1. Install dependencies: `pip install -r requirements.txt`
+2. Update `requirements.txt` if needed: `pip install python-docx`
 
 **Usage:**
 Ask the AI: "Convert my resume for {Company} to Word."

@@ -12,8 +12,8 @@ Deep-dive research on the hiring company to surface culture fit and financial st
 Runs **only after `skills-check` returns Go verdict**. If `skills-check` returns No-Go, company-research is skipped (token-saving optimization).
 
 ## Inputs
-- `JD.md` (company name, industry context)
-- `Job_Analysis.md` (metadata already extracted)
+- [[JD]] (company name, industry context)
+- [[Job_Analysis]] (metadata already extracted)
 
 ## Research Targets
 
@@ -60,7 +60,7 @@ Runs **only after `skills-check` returns Go verdict**. If `skills-check` returns
    - How long does company usually hire (30/60/90 days)?
    - Is there urgency (active recruiter, closing date stated)?
 
-**Store in Company_Research.md:**
+**Store in [[Company_Research]]:**
 ```
 ## Hiring Signals
 
@@ -111,12 +111,13 @@ Runs **only after `skills-check` returns Go verdict**. If `skills-check` returns
 - **High**: Recent or ongoing layoffs, shrinking headcount
 - **Unknown**: Insufficient public data
 
-## Output: Company_Research.md
+## Output: [[Company_Research]]
 
 **File:** `Applications/{company_slug}/Company_Research.md`
 
 ```yaml
 ---
+type: company_research
 company: {company}
 research_date: YYYY-MM-DD
 glassdoor_rating: 4.2
@@ -125,7 +126,7 @@ layoff_risk: "Low"
 tags:
   - research
 ---
-
+```
 # Company Research: {company}
 
 ## Quick Summary

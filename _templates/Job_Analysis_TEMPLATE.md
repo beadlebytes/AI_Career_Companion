@@ -1,64 +1,79 @@
 ---
-type: job_analysis_template
+type: job_analysis
 category: job_tracking
+company: "[Company Name]"
+role: "[Role Title]"
+company_slug: ""
+status: "📋 Intake Complete"
+tier: 0
+verdict: "Pending"
+match_score: ""
+ats_score: 0
+ats_loop_cycle: 0
+ats_final_score: 0
+salary_target: ""
+salary_floor: 0
+location: ""
+remote: null
+source: ""
+url: ""
+contact_person: ""
+contact_title: ""
+phone: ""
+contact_email: ""
+opening_date: ""
+closing_date: ""
+applied_date: ""
+follow_up_date: ""
+heard_back: "No"
+application_method: ""
+application_portal_url: ""
+application_portal_login_email: ""
+application_status_checkable: true
+last_portal_check: ""
+resume_link: ""
+cover_letter_link: ""
+jd_file: ""
+interview_cheat_sheet: false
+package_complete: false
 tags:
   - job_analysis
-  - template
+  - application
 ---
 # Job Analysis: [Company Name] - [Role Title]
 **Date:** [Date of Analysis]
 
 ## Role Alignment Overview
-[Briefly summarize the role and its alignment with the user's profile and career goals. Mention the company's industry and stage if relevant.]
+[Briefly summarize the role and its alignment with the user's profile and career goals.]
 
 ## The "[Your Strategic Persona]" Strategy
-[Describe the overarching strategy for approaching this specific role. Based on your skills, experience, and the JD requirements, how should this application be framed? Refer to SHARED_PROTOCOL.md for framing rules.]
+[Describe the overarching strategy for approaching this specific role. Refer to SHARED_PROTOCOL.md for framing rules.]
 
 ### JD Requirements vs. {YOUR_NAME}'s Alignment
 | JD Requirement | Your Match | Strategic Framing |
 | :--- | :--- | :--- |
-| **[JD Requirement 1]** | **[Your Relevant Skill/Experience]** | [How to frame your experience to match the JD, e.g., "Leverage your X years of Y experience."] |
+| **[JD Requirement 1]** | **[Your Relevant Skill/Experience]** | [How to frame your experience to match the JD.] |
 | **[JD Requirement 2]** | **[Your Relevant Skill/Experience]** | [How to frame your experience.] |
-| **[Add more requirements as needed]** |  |  |
 
 ---
 
 ### Key Selling Points ("The {YOUR_NAME}'s Edge")
 1.  **[Key Selling Point 1]:** [Explain why this is a unique advantage.]
 2.  **[Key Selling Point 2]:** [Explain why this is a unique advantage.]
-3.  **[Key Selling Point 3]:** [Explain why this is a unique advantage.]
 
 ---
 
 ### Gaps & Mitigation
-*   **Gap:** [Identify a specific gap between your experience and the JD.]
-*   **Mitigation:** [Explain how you will bridge this gap in your application/interview, e.g., "Frame [Skill X] as 'Conceptual Logic' due to understanding the architecture," or "Highlight transferable experience from [Related Area]."]
+*   **Gap:** [Identify a specific gap.]
+*   **Mitigation:** [Explain how you will bridge this gap.]
 
 ---
 
 ### Keywords for ATS & Interview
-*   [Keyword 1 from JD]
-*   [Keyword 2 from JD]
-*   [Keyword 3 from JD]
-*   [Add more relevant keywords]
+*   [Keyword 1]
+*   [Keyword 2]
+
 ---
 
-## Application Details
-*   **Company:** [Company Name]
-*   **Role:** [Role Title]
-*   **Status:** [Current status code, e.g., 📋 Intake Complete, 🟡 Skills Approved, 🟢 Resume Ready]
-*   **Tier:** [e.g., 1, 2, 3]
-*   **Match Score:** [e.g., ⭐⭐⭐⭐⭐]
-*   **ATS Score (Strict):** [e.g., 89/100]
-*   **ATS Verdict:** [e.g., ✅ PASS, ⚠️ BORDERLINE, ❌ FAIL]
-*   **Salary Target:** [Your target salary]
-*   **Location:** [Job location]
-*   **Remote:** [Yes/No]
-*   **Source:** [How you found the job, e.g., LinkedIn, Referral, Company Careers Page]
-*   **Applied Date:** [Date applied]
-*   **Follow-Up Date:** [Date for follow-up]
-*   **Resume Link:** [[Path/To/Your/Custom/Resume]]
-*   **Cover Letter Link:** [[Path/To/Your/Custom/CoverLetter]]
-*   **Interview Cheat Sheet:** [Link or Y/N]
-*   **Notes:** [Any other relevant notes for this application]
-
+## Notes
+[Any other relevant notes for this application]

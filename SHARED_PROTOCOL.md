@@ -1,74 +1,29 @@
-# Shared AI Protocol & Operations
+# AI Protocol & Operations
 
-This document defines the unified operational protocols for **both Claude and Gemini** working on the career transition project.
+This document defines the operational protocols for the career transition project.
 
-## 🚦 AI CONCURRENCY & MANUAL COORDINATION
+## 🚦 AI SESSION MANAGEMENT
 
-**Approach:** The User manually coordinates which files Claude and Gemini are working on. Lock protocol archived for reference (see `_AI_Hub/LOCK_PROTOCOL_ARCHIVE.md`).
-
-**Current Protocol:**
-- When Claude is working on a file, user notifies Gemini "don't touch {filename}"
-- When Gemini is working on a file, user notifies Claude "don't touch {filename}"
-- This is efficient since both models are rarely active simultaneously
+**Approach:** This is a single-AI environment. To maintain context across sessions and ensure token efficiency, follow the session tracking protocol.
 
 **Skill Discovery Rule:**
-- **Dynamic Discovery:** Never rely on hard-coded skill lists in entry points (CLAUDE.md/GEMINI.md).
-- **Rule:** At the start of every session, run `ls skills/` (or equivalent) to find available workflows.
-- **Reference:** Use `Career_Portfolio_Master/SKILL_INDEX.md` for human-readable maps and pipeline logic.
-- **Maintenance:** New skills must be added to `SKILL_INDEX.md` to ensure cross-model visibility.
+- **Dynamic Discovery:** At the start of every session, run `ls skills/` to find available workflows.
+- **Reference:** Use `_AI_Hub/SESSION_TRACKER.md` to see previous session history.
 
-**If Lock Protocol Needed Again:**
-- Reactivate from `_AI_Hub/LOCK_PROTOCOL_ARCHIVE.md`
-- Update both CLAUDE.md and GEMINI.md to reference locks
-- Resume lock checking at startup
+## 🔔 AUTO-LOGGING SOP: Session Tracking
 
-## 🔔 AUTO-LOGGING SOP: Sync_Log Updates
-
-**After these events, automatically append to Sync_Log (no user confirmation needed):**
-
-1. **After `intake-jd` completes**
-   ```
-   [HH:MM] YourModel → New company intake: {Company} ({slug}). Salary: {salary_target}. Tier: TBD.
-   ```
-
-2. **After `skills-check` returns verdict**
-   ```
-   [HH:MM] YourModel → Skills-check: {Company} = {Go/No-Go}. Tier: {tier}. Match: {score}.
-   ```
-
-3. **When user says "Applied to {company}"**
-   ```
-   [HH:MM] User → Applied: {Company}. Tier: {tier}. Follow-up: {date}.
-   ```
-
-4. **When outcome is received (interview, rejection, offer)**
-   ```
-   [HH:MM] User → {Outcome}: {Company}. [{Brief detail if relevant}]
-   ```
-
-5. **If you update master resume or Skills_Master.md**
-   ```
-   [HH:MM] YourModel → Updated {filename}: {Brief description of what changed}.
-   ```
-
-**Important:** Log DECISIONS and STATE CHANGES, not every action.  
-If you're unsure, ask yourself: "Does the shared AI I am working with need to know this changed?"
-
-## 🧠 THE UNIFIED AI HUB
-
-- **Shared Brain:** Write final session state to `_AI_Hub/Unified_Handoff.md`.
-- **Live Sync Log:** Use `_AI_Hub/Sync_Log.md` for intra-session strategy changes.
-  - **Read:** Check the end of `Sync_Log.md` before any major strategic decision.
-  - **Write:** Add a one-line timestamped entry for any change to strategy, priority, or process.
-  - **Format:** `[YYYY-MM-DD HH:MM] YourModel → Change description.`
-- **Startup:** Read `Unified_Handoff.md` and the end of `Sync_Log.md`.
+**End every session by running the `session-close` skill. This automatically:**
+1. Summarizes accomplishments.
+2. Updates `_AI_Hub/SESSION_TRACKER.md`.
+3. Updates `_AI_Hub/Job_Tracker.md` (manual table).
+4. Provides a clean handoff for the next session.
 
 ## Always Read First (Startup Protocol)
 
 At the start of every session:
-1. Read `_AI_Hub/Unified_Handoff.md` — The shared handoff for cross-model synchronization.
-2. Read last 10-15 lines of `_AI_Hub/Sync_Log.md` — Catch any decisions made since you last ran.
-3. Check `Job_Tracker.md` for follow-ups due today.
+1. Read `_AI_Hub/USER_CONFIG.md` — If `setup_complete: false`, run the `onboarding` skill immediately.
+2. Read `_AI_Hub/SESSION_TRACKER.md` — To see where the last session left off.
+3. Check `_AI_Hub/Job_Tracker.md` (Dataview Dashboard) for application pipeline status.
 4. See **REFERENCES.md** for the complete index of all source documents.
 
 ## 📋 Follow-Up Check (Every Session)
@@ -90,11 +45,9 @@ The workspace is organized as an Obsidian Vault with Maps of Content (MOCs):
 
 ## Professional Positioning
 
-**The Persona:** "The Upstream Architect" — solves root causes to eliminate tickets, not just symptoms. A "Lazy Admin" who builds automation frameworks instead of doing manual work.
-
-**Target Roles:** Senior/Staff Systems Engineer, Infrastructure Operations Engineer, Hybrid Identity Architect, SRE Release Manager. **Reject** roles that are Helpdesk, Level 1, or primarily external/Sales Engineering.
-
-**Salary Target:** $110k floor, $185k aspiration. Flag any role below $110k as a "Hard Pass."
+**The Persona:** [User Persona from _AI_Hub/USER_CONFIG.md]
+**Target Roles:** [Target Roles from _AI_Hub/USER_CONFIG.md]
+**Salary Targets:** [Floor and Aspiration from _AI_Hub/USER_CONFIG.md]
 
 ## The Go/No-Go Gate
 
@@ -106,7 +59,7 @@ Before generating any application package for a new job description, evaluate it
 
 ## Application Package Template
 
-Each application in `Career/Applications/<Company>/` should contain:
+Each application in `Applications/<Company>/` should contain:
 - `Job_Analysis.md` — Go/No-Go verdict, skill gap analysis, and tailoring strategy
 - `<Name>_Custom_Resume.md` — Tailored version of the master resume
 - `<Name>_Cover_Letter.md` — Tailored cover letter using the "Upstream Engineering" manifesto framing

@@ -23,25 +23,24 @@ This is the authoritative index for all reference materials used in the job sear
 
 | Document | Purpose |
 |----------|---------|
-| `Career_Portfolio_Master/Job_Tracker.md` | Tracks all 30+ applications with status (Dataview enabled) |
-| `_AI_Hub/Unified_Handoff.md` | Shared cross-model brain for current session state |
-| `_AI_Hub/Sync_Log.md` | Live log of strategy changes and decisions (read last 10-15 lines each session) |
-| `_PROJECT_STATUS_REMAINDER.md` | Current strategy, active applications, and high-level status |
+| `_AI_Hub/SESSION_TRACKER.md` | History of session progress and accomplishments |
+| `_AI_Hub/Job_Tracker.md` | Dataview Dashboard for application pipeline |
 
 ## ATS & Application Methodology
 
 | Document | Purpose |
 |----------|---------|
-| `Career/skills/ats-eval/SKILL_RealWorld.md` | Real-world ATS methodology (literal keyword matching, strict) |
-| `Career/Applications/RealWorld_ATS_Comparison.md` | Detailed breakdown of all applications with ATS scores |
+| `skills/ats-eval/SKILL_RealWorld.md` | Real-world ATS methodology (literal keyword matching, strict) |
+
+| `Applications/RealWorld_ATS_Comparison.md` | Detailed breakdown of all applications with ATS scores |
 
 ## Project Structure
 
 | Directory | Purpose |
 |-----------|---------|
 | `Career_Portfolio_Master/` | Master documents and templates |
-| `Career/Applications/<Company>/` | Application packages (Job_Analysis, Custom Resume, Cover Letter, Outreach Strategy, Interview Cheat Sheet) |
-| `_AI_Hub/` | Shared coordination hub (locks, handoff, sync log) |
+| `Applications/` | Application packages (Job_Analysis, Custom Resume, etc.) |
+| `_AI_Hub/` | State tracking hub (SESSION_TRACKER, Job_Tracker) |
 | `.claude/` | Claude Code configuration and local state |
 
 ---

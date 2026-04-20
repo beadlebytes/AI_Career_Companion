@@ -152,61 +152,30 @@ This section outlines the typical process of using The Career Companion for a ne
 
 ---
 
-## 🚀 Interactive Setup Assistant
+## 🚀 Interactive Setup & Tutorial
 
-To make your initial setup as smooth and personalized as possible, we've included this interactive guide. When you're ready to configure your AI CLI and define your professional persona, simply prompt your AI assistant (Gemini or Claude) to help you with **"The Career Companion Setup Interview."**
+To make your initial setup as smooth as possible, we've automated the onboarding process.
 
-This interactive session will guide you through setting up your AI CLI, personalizing your master templates, and defining your professional persona.
+1.  **Onboarding**: Run the `onboarding` skill to set your target salary, roles, and toggle **Tutorial Mode**.
+2.  **Tutorial Mode**: If enabled, the AI will proactively explain each step of the workflow as you use it.
+3.  **Happy Path**: Follow the guided path from `intake-jd` to `session-close`.
 
-**How to Start:**
-Open your AI CLI (Gemini or Claude) and use a prompt like:
-`"Help me set up The Career Companion. I want to define my professional persona and configure the templates for my job search."`
+### 🛠️ Key Skills
+- `onboarding`: Setup your personal configuration.
+- `tutorial`: Detailed explanation of the "Happy Path" workflow.
+- `intake-jd`: Analyze a new job description.
+- `resume-writer`: Create a tailored, ATS-optimized resume.
+- `convert-resume`: Export your Markdown resume to a professional `.docx` file.
 
-**The AI Assistant will guide you through the following:**
+## 📄 Resume Conversion
+This project includes a Python script to convert your tailored Markdown resumes to professional Microsoft Word (DOCX) files.
 
-1.  **Personal Information & Goal Setting:**
-    *   **AI will ask:**
-        *   "What is your name?" (e.g., "Jane Doe")
-        *   "What is your preferred AI CLI? (Gemini, Claude, Other)" (e.g., "Gemini")
-        *   "What is your primary career goal for this job search?" (e.g., "Secure a remote Senior DevOps role")
-    *   **AI Action:** It will use this information to help populate `GEMINI_TEMPLATE.md` or `CLAUDE_TEMPLATE.md`, and provide context for other templates.
+**Prerequisites:**
+1. Install requirements: `pip install -r requirements.txt`
+2. Install [Pandoc](https://pandoc.org/installing.html) on your system.
 
-2.  **Professional Persona Definition (Interview):**
-    *   **AI will ask:** A series of questions designed to help you articulate your professional identity. You'll be asked about your ideal roles, work environment, strengths, and aspirations.
-    *   **Example Questions (AI may adapt or expand upon these):**
-        *   **Job-Related:**
-            1.  What specific job titles are you targeting? (e.g., Senior Systems Engineer, Cloud Architect, DevOps Lead)
-            2.  What industries are you most interested in?
-            3.  What is your desired salary range (floor and target)?
-            4.  What is your preferred work environment (Remote, Hybrid, Onsite)?
-            5.  What are your top 3 technical specialization areas?
-            6.  What types of complex problems do you enjoy solving the most?
-            7.  What kind of company culture are you looking for?
-            8.  What are your long-term career aspirations?
-            9.  What are your top 5 most proficient technical skills?
-            10. What certifications do you currently hold or plan to pursue?
-        *   **Personality-Related:**
-            1.  How would you describe your typical work style? (e.g., Proactive, Detail-oriented, Collaborative, Independent)
-            2.  How do you typically handle pressure or unexpected challenges?
-            3.  What are your greatest strengths when working in a team?
-            4.  Describe your approach to learning new technologies or skills.
-            5.  What motivates you most in a professional role?
-            6.  How do you explain complex technical concepts to non-technical audiences?
-            7.  What is your preferred communication style?
-            8.  How do you approach problem-solving?
-            9.  What are your core professional values?
-            10. What kind of feedback do you find most constructive?
-    *   **AI Action:** Based on your answers, the AI will help you synthesize a compelling professional summary and suggest framing for your skills and experience.
-
-3.  **Template Customization:**
-    *   The AI assistant will then guide you to open and edit the master template files in Obsidian:
-        *   `Career_Portfolio_Master/Master_Resume.md`
-        *   `Career_Portfolio_Master/Skills_Master.md`
-        *   `Extracted_STAR_Stories_TEMPLATE.md`
-    *   It will prompt you to replace bracketed placeholders with your own details and achievements, using the information gathered during the persona interview.
-    *   **Tip:** Always refer back to `SHARED_PROTOCOL.md` for strategic framing rules and persona guidelines.
-
-This interactive approach ensures you not only set up the tools but also craft a personalized and effective professional narrative from the start.
+**Usage:**
+Ask the AI: "Convert my resume for {Company} to Word."
 
 ---
 

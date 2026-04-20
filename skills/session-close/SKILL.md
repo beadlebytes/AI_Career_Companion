@@ -7,112 +7,62 @@ description: Standardized session closing routine. Logs final state, updates Uni
 
 ## Purpose
 
-Provide a clean, repeatable way to close out a Claude or Gemini session without manual context-writing. Automatically:
+Standardized session closing routine using Obsidian standards. Automatically:
 - Summarize session work
-- Update Unified_Handoff.md with final state and pipeline table
-- Append to Sync_Log
-- Leave handoff for next model/session
-- (Lock protocol disabled as of April 2026 — no lock cleanup needed)
+- Update `_AI_Hub/SESSION_TRACKER.md` (history)
+- Update metadata in individual `Applications/{slug}/Job_Analysis.md` files
+- Update the manual table in `_AI_Hub/Job_Tracker.md`
+- Provide an Obsidian-ready summary for the user
 
 ## Trigger
 
-User types: `/session-close` at end of work, OR Claude/Gemini auto-triggers before session exit.
+User types: `/session-close` at end of work.
 
 ## Inputs
 
-- Session context (what was accomplished)
-- Job_Tracker.md (current application state)
-- _AI_Hub/Sync_Log.md (to reference recent work)
+- Session context
+- `_AI_Hub/Job_Tracker.md`
+- `_AI_Hub/SESSION_TRACKER.md`
+- `obsidian-master` skill (for syntax)
 
 ## Process
 
 ### Step 1: Summarize Session Work
+Collect metrics and updates.
 
-Collect metrics:
-- **JDs Processed**: Count of new intakes
-- **Verdicts**: Count of Go/No-Go
-- **Resumes Created**: Count 
-- **ATS Optimizations**: Count and final scores
-- **Follow-ups**: Any applied today? Any due tomorrow?
-- **Outcomes**: Any new phone screens, rejections, offers?
-
-### Step 2: Update Unified_Handoff.md
-
-Append new session block:
+### Step 2: Update SESSION_TRACKER.md
+Append new session block with wikilinks to any new companies processed.
 
 ```markdown
-## 🔄 Session Summary: {Date} — {Time}
-
-**Model:** Claude (or Gemini)  
-**Duration:** {X minutes}
+## 🔄 Session Summary: [[{YYYY-MM-DD}]] — {Time}
 
 ### Accomplishments
-- {Accomplishment 1}
-- {Accomplishment 2}
-- {Accomplishment 3}
+- Processed JD for [[Applications/{slug}/Job_Analysis|{Company}]]
+- ...
 
-### Metrics
-- JDs Processed: {N}
-- Applications: {N} new, {N} applied, {N} outcomes
-- ATS Optimizations: {N} (avg score {X}/100)
-- Follow-Ups Due: {N} (dates: {list})
-
-### Current Pipeline Status
+### Pipeline Overview
 | Company | Status | Tier | ATS | Action |
 |---------|--------|------|-----|--------|
-| {Example} | 👤 Phone | 1 | 87 | Follow up 2026-04-19 |
-
-### Blockers / Notes
-{If any: what's blocking progress or needs user attention}
-
-### Next Actions
-- {Action 1} — due {date}
-- {Action 2} — due {date}
-
----
+| [[{slug}]] | 👤 Phone | 1 | 87 | Follow up 2026-04-19 |
 ```
 
-### Step 3: Append to Sync_Log
-
-```
-[YYYY-MM-DD HH:MM] {YourModel} → Session close: {N} JDs processed, {N} resumes created. Follow-ups due: {date-list}. Status: ✅
-```
+### Step 3: Update Job_Tracker.md
+Update the manual table at the bottom of `_AI_Hub/Job_Tracker.md`. Note: The top of the file uses Dataview and updates automatically when individual file properties change.
 
 ### Step 4: List Follow-Ups Due
-
-Display a simple list for the user:
-
-```
-📋 FOLLOW-UPS DUE SOON:
-- 2026-04-19: SS&C (Marc Maxis) — Last: Phone screen on 4/9
-- 2026-04-21: Prime (Pipeline Lead TBD) — Last: Applied on 4/14
-- 2026-04-22: Pinterest (Unknown Recruiter) — Last: Applied on 4/13
-```
-
-### Step 5: Cleanup
-
-**Lock protocol disabled as of April 2026.** No cleanup needed. (Lock protocol archive available in `_AI_Hub/LOCK_PROTOCOL_ARCHIVE.md` if re-enabling in future.)
+Display using Obsidian Task syntax.
 
 ## Output to User
-
 ```
-✅ Session closed successfully
+✅ Session closed successfully (Obsidian sync complete)
 
 📊 Session Summary:
-- JDs: {N} processed
-- Verdicts: {N} Go, {N} No-Go
+- Companies: [[{slug}]]
 - Resumes: {N} created
-- ATS Avg: {X}/100
-- Follow-ups: {N} due within 7 days
 
 📝 Updated files:
-- _AI_Hub/Unified_Handoff.md (new session block)
-- _AI_Hub/Sync_Log.md (session close entry)
-
-📋 Follow-Ups Due Soon:
-- [List above]
-
-🔄 Handoff ready for next session (Claude or Gemini).
+- _AI_Hub/SESSION_TRACKER.md
+- _AI_Hub/Job_Tracker.md
 ```
 
 ## Example Session Block (Completed)

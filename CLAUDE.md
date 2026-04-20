@@ -1,7 +1,7 @@
 # Claude Entry Point
 
 ## 🚀 Session Start Instructions
-1.  **Onboarding Check**: Read `_AI_Hub/USER_CONFIG.md`. If `setup_complete: false`, run the `onboarding` skill immediately.
+1.  **Onboarding Check**: Read `_AI_Hub/USER_CONFIG.md`. If `setup_complete: false`, read `skills/onboarding/SKILL.md` and execute the onboarding workflow immediately.
 2.  **Context Check**: Read `_AI_Hub/SESSION_TRACKER.md` to see where the last session left off.
 3.  **Pipeline Check**: Read `_AI_Hub/Job_Tracker.md` for current application statuses.
 4.  **Skill Discovery**: Run `ls skills/` to confirm available workflows.

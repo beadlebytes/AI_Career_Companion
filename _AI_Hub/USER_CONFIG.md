@@ -10,6 +10,8 @@ experience_years: 0
 target_industries: []
 model_preference: "Gemini"
 tutorial_mode: true
+resume_imported: false
+resume_source_file: ""
 ---
 
 # User Configuration

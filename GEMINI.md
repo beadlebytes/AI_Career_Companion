@@ -12,6 +12,7 @@
 
 ## 🛠️ Active Skills
 - `onboarding`: Setup your personal variables.
+- `resume-import`: Import and analyze an existing resume. Populates Master_Resume.md, Skills_Master.md, and STAR story seeds. Run during onboarding (opt-in) or standalone with `/resume-import`.
 - `tutorial`: Detailed explanation of the "Happy Path" workflow.
 - `intake-jd`: Process new job descriptions.
 - `ats-eval`: Evaluate your resume against a JD.

@@ -1,6 +1,6 @@
 ---
 name: resume-import
-description: Import and analyze an existing resume. Performs quality audit, skills extraction, STAR story mining, gap identification, and interactive expansion. Populates Master_Resume.md, Skills_Master.md, and Extracted_STAR_Stories_Master.md.
+description: Import and analyze an existing resume. Performs quality audit, skills extraction, STAR story mining, gap identification, and interactive expansion. Populates Master_Resume.md, Skills_Master.md, and Career_Portfolio_Master/Extracted_STAR_Stories_Master.md.
 ---
 
 # Skill: resume-import
@@ -17,7 +17,7 @@ Bootstrap the career portfolio using the user's existing resume. Performs struct
 - `_AI_Hub/USER_CONFIG.md` (for user context already collected during onboarding).
 - `Career_Portfolio_Master/Master_Resume.md` (target for populated output).
 - `Career_Portfolio_Master/Skills_Master.md` (target for skills matrix output).
-- `Extracted_STAR_Stories_Master.md` (target for story seeds).
+- `Career_Portfolio_Master/Extracted_STAR_Stories_Master.md` (target for story seeds).
 
 ## Pre-condition Check
 Read `_AI_Hub/USER_CONFIG.md`:
@@ -133,14 +133,14 @@ Read the existing `Career_Portfolio_Master/Skills_Master.md` template. Rewrite i
 - **Section 3 (Red Stack)** — Do NOT list skills the user has. Instead, use the template warning: `[Note: The following are common requirements in your target roles that are not evident in your imported resume. Review and add if you have relevant experience.]` Then list common skills from the target roles that are missing (e.g., if target is "DevOps Engineer" and Linux is not mentioned, add it to Red). This helps the user identify potential gaps to address.
 - **Section 4 (Role Preferences)** — Fill with data from USER_CONFIG.md: target_roles, salary_floor, salary_aspiration, preferred_location, core_persona.
 
-### Step 5: STAR Story Seed Extraction → Extracted_STAR_Stories_Master.md
+### Step 5: STAR Story Seed Extraction → Career_Portfolio_Master/Extracted_STAR_Stories_Master.md
 
 Scan all experience bullets. Identify 3–5 candidates for full STAR expansion. Selection criteria:
 - Bullet contains a measurable result (quantified: percentage, time saved, user count, scale).
 - Bullet describes a significant, specific action (not generic team work).
 - Bullet suggests depth/complexity (migration, architecture, automation, incident response, leadership transition).
 
-For each candidate, create a STAR story seed entry in `Extracted_STAR_Stories_Master.md`. Append after any existing entries using this format:
+For each candidate, create a STAR story seed entry in `Career_Portfolio_Master/Extracted_STAR_Stories_Master.md`. Append after any existing entries using this format:
 
 ```markdown
 ### STAR STORY [N]: [Derived brief title from bullet]
@@ -251,14 +251,14 @@ resume_source_file: "{filename with extension}"
 ### What Was Done
 - Quality Audit: [Flags identified — see above]
 - Skills Extracted: [N Green skills, N Yellow skills → Skills_Master.md]
-- STAR Seeds: [N story candidates → Extracted_STAR_Stories_Master.md]
+- STAR Seeds: [N story candidates → Career_Portfolio_Master/Extracted_STAR_Stories_Master.md]
 - Gaps Expanded: [N bullets improved through conversation]
 - Master Resume: Populated with your real content → Master_Resume.md
 
 ### Files Updated
 - Career_Portfolio_Master/Master_Resume.md
 - Career_Portfolio_Master/Skills_Master.md
-- Extracted_STAR_Stories_Master.md
+- Career_Portfolio_Master/Extracted_STAR_Stories_Master.md
 - _AI_Hub/USER_CONFIG.md
 
 ### Sections Still Needing Input
@@ -271,7 +271,7 @@ Example:
 ### Recommended Next Steps
 1. Review Master_Resume.md — address any <!-- NEEDS INPUT --> flags.
 2. Review Skills_Master.md — confirm Green/Yellow/Red classifications.
-3. Review STAR story seeds in Extracted_STAR_Stories_Master.md — expand as needed.
+3. Review STAR story seeds in Career_Portfolio_Master/Extracted_STAR_Stories_Master.md — expand as needed.
 4. When ready: use `intake-jd` to start your first job application.
 ```
 

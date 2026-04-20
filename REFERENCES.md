@@ -17,7 +17,7 @@ This is the authoritative index for all reference materials used in the job sear
 | `Career_Portfolio_Master/Master_Resume.md` | Master resume — the professional narrative |
 | `Career_Portfolio_Master/Master_Interview_Cheat_Sheet.md` | Master STAR stories (AD Forest Repair, Okta Migration, Onboarding Automation, NOC Leadership) |
 | `Career_Portfolio_Master/Master_Cover_Letter.md` | The "Upstream Engineering" manifesto — base for all cover letters |
-| `Extracted_STAR_Stories_Master.md` | Comprehensive repository of situational interview answers |
+| `Career_Portfolio_Master/Extracted_STAR_Stories_Master.md` | Comprehensive repository of situational interview answers |
 
 ## Application Tracking & Status
 

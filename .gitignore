@@ -1,0 +1,34 @@
+# Ignore build artifacts, OS-specific files, and sensitive data
+
+# Build artifacts
+dist/
+build/
+node_modules/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Sensitive data (credentials, API keys)
+*.env
+*.secret
+*.pem
+*.key
+
+# Logs
+*.log
+ 
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+ 
+# Temporary files
+*.tmp
+*.temp
+
+# Editor/IDE specific files
+.vscode/
+.idea/
+*.swp
+*.swo

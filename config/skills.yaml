@@ -1,0 +1,51 @@
+# config/skills.yaml — skill <-> tier <-> provider bindings
+# Skills declare their default tier in SKILL.md frontmatter; this file overrides.
+schema_version: 1
+
+# Default behavior: skill metadata wins; this file overrides per-skill if needed.
+defaults:
+  use_skill_frontmatter: true
+  fallback_tier: "tier1"
+
+# Per-skill overrides. Use sparingly — only when the skill author got the tier wrong.
+bindings:
+  # --- meta / pipeline (deterministic, no LLM at all)
+  parse-jd:                { tier: "none",  provider: null }
+  folder-init:             { tier: "none",  provider: null }
+  frontmatter-set:         { tier: "none",  provider: null }
+  vault-lint:              { tier: "none",  provider: null }
+  vault-audit:             { tier: "none",  provider: null }
+  resume-assemble:         { tier: "none",  provider: null }
+  keyword-inject:          { tier: "none",  provider: null }
+  md-to-html:              { tier: "none",  provider: null }
+  md-to-pdf:               { tier: "none",  provider: null }
+  md-to-docx:              { tier: "none",  provider: null }
+  enforce-two-page:        { tier: "none",  provider: null }
+  snapshot-vault:          { tier: "none",  provider: null }
+
+  # --- analysis (Tier 1 — extraction / scoring)
+  jd-keywords:             { tier: "tier1", provider: null }
+  skills-check:            { tier: "tier1", provider: null }
+  ats-eval:                { tier: "tier1", provider: null }
+  bullet-rank:             { tier: "tier1", provider: null }
+  funnel-analyst:          { tier: "tier1", provider: null }
+  company-research:        { tier: "tier1", provider: null }
+
+  # --- generation / coaching (Tier 2 — narrative / persona)
+  bullet-rewrite:          { tier: "tier2", provider: null }
+  cover-letter:            { tier: "tier2", provider: null }
+  outreach-draft:          { tier: "tier2", provider: null }
+  interview-prep:          { tier: "tier2", provider: null }
+  hr-review:               { tier: "tier2", provider: null }
+  red-team-audit:          { tier: "tier2", provider: null }
+  career-director:         { tier: "tier2", provider: null }
+
+  # --- output validation (Tier 1 mostly; semantic-drift opt-in Tier 2)
+  verify-output:           { tier: "tier1", provider: null }
+  semantic-drift-check:    { tier: "tier2", provider: null }
+
+# Cost guardrails (per-run budget). Run-aborts if exceeded.
+budget:
+  per_run_usd: 1.50
+  per_day_usd: 10.00
+  warn_at_pct: 75

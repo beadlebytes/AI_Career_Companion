@@ -1,0 +1,11 @@
+Job Title: IT Support Specialist
+Company: TinyCo
+
+We need an IT Support Specialist to handle tickets, manage Active Directory,
+and maintain endpoint compliance across our 50-person company. Salary $70,000
+to $85,000 depending on experience.
+
+Requirements:
+- 3+ years IT support
+- Active Directory experience
+- Comfortable with Intune

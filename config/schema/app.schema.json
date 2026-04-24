@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-career-companion/schema/app.schema.json",
+  "title": "App configuration",
+  "type": "object",
+  "required": ["schema_version", "app_name", "app_version", "paths", "logging"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "app_name":       { "type": "string", "minLength": 1 },
+    "app_version":    { "type": "string", "minLength": 1 },
+    "paths": {
+      "type": "object",
+      "required": ["vault", "applications", "profile", "runs", "logs", "backups"],
+      "additionalProperties": { "type": "string" }
+    },
+    "logging": {
+      "type": "object",
+      "required": ["level", "format", "files"],
+      "properties": {
+        "level":  { "enum": ["DEBUG", "INFO", "WARN", "ERROR"] },
+        "format": { "enum": ["jsonl"] },
+        "files":  { "type": "object", "additionalProperties": { "type": "string" } },
+        "rotate_mb":  { "type": "integer", "minimum": 1 },
+        "keep_files": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "locks": {
+      "type": "object",
+      "properties": {
+        "enabled":  { "type": "boolean" },
+        "lock_dir": { "type": "string" },
+        "stale_after_minutes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "backups": {
+      "type": "object",
+      "properties": {
+        "enabled":     { "type": "boolean" },
+        "daily":       { "type": "boolean" },
+        "weekly":      { "type": "boolean" },
+        "keep_daily":  { "type": "integer", "minimum": 1 },
+        "keep_weekly": { "type": "integer", "minimum": 1 },
+        "snapshot_before_mutation": { "type": "boolean" }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "enabled":               { "type": "boolean" },
+        "fail_on_drift":         { "type": "boolean" },
+        "semantic_drift_check":  { "type": "boolean" },
+        "vault_audit_schedule":  { "enum": ["daily", "weekly", "off"] }
+      }
+    },
+    "cli": {
+      "type": "object",
+      "properties": {
+        "confirm_destructive": { "type": "boolean" },
+        "color":   { "type": "boolean" },
+        "spinner": { "type": "boolean" }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "scrapers":   { "type": "boolean" },
+        "auto_apply": { "type": "boolean", "const": false },
+        "tui":        { "type": "boolean" },
+        "web_ui":     { "type": "boolean" }
+      }
+    }
+  }
+}

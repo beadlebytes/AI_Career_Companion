@@ -1,0 +1,68 @@
+# config/app.yaml — application-wide settings (NOT user-specific)
+# Edit with care; schema-validated against config/schema/app.schema.json
+schema_version: 1
+app_name: "AI Career Companion"
+app_version: "3.0.0-alpha.1"
+
+# Paths are relative to repo root unless absolute.
+paths:
+  vault: "vault"
+  applications: "vault/300-Applications"
+  profile: "vault/200-Profile"
+  strategy: "vault/100-Strategy"
+  recruiters: "vault/400-Recruiters"
+  journal: "vault/500-Journal"
+  archive: "vault/900-Archive"
+  meta: "vault/_meta"
+  runs: ".runs"
+  logs: "logs"
+  backups: "backups"
+  assets: "assets"
+  themes: "themes"
+
+# Logging
+logging:
+  level: "INFO"            # DEBUG | INFO | WARN | ERROR
+  format: "jsonl"          # jsonl is the only supported format right now
+  files:
+    app: "logs/app.log"
+    ai_calls: "logs/ai-calls.log"
+    runs: "logs/runs.log"
+    errors: "logs/errors.log"
+  rotate_mb: 25
+  keep_files: 5
+
+# Run-locks (prevent two agents stomping on the same vault folder)
+locks:
+  enabled: true
+  lock_dir: ".runs/_locks"
+  stale_after_minutes: 30  # auto-clear stale locks older than this
+
+# Backups (snapshot before any mutating skill writes to vault)
+backups:
+  enabled: true
+  daily: true
+  weekly: true
+  keep_daily: 7
+  keep_weekly: 4
+  snapshot_before_mutation: true   # always snapshot before vault writes
+
+# Output validation / drift detection (see blueprint §14.5)
+validation:
+  enabled: true
+  fail_on_drift: false        # WARN-by-default; flip to true once trusted
+  semantic_drift_check: false # opt-in, costs ~$0.02-0.05 per check
+  vault_audit_schedule: "weekly"
+
+# Default user-facing CLI behavior
+cli:
+  confirm_destructive: true
+  color: true
+  spinner: true
+
+# Feature flags
+features:
+  scrapers: false       # Playwright crawling subsystem (opt-in)
+  auto_apply: false     # PERMANENTLY off in defaults — don't touch
+  tui: true
+  web_ui: false         # textual-serve / FastAPI front end (later)

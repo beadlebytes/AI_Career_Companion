@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-career-companion/schema/job-analysis.schema.json",
+  "title": "Job_Analysis frontmatter",
+  "description": "YAML frontmatter on every Applications/<slug>/Job_Analysis.md. Source of truth for application state.",
+  "type": "object",
+  "required": ["type", "company", "role", "company_slug", "status", "tier", "verdict"],
+  "properties": {
+    "type":          { "const": "job_analysis" },
+    "company":       { "type": "string", "minLength": 1 },
+    "role":          { "type": "string", "minLength": 1 },
+    "company_slug":  { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "status":        { "type": "string", "minLength": 1 },
+    "tier":          { "type": "integer", "minimum": 0, "maximum": 3 },
+    "verdict":       { "enum": ["Pending", "Green", "Yellow", "Hard Pass"] },
+    "match_score":   { "type": ["string", "integer", "null"] },
+    "ats_score":     { "type": "integer", "minimum": 0, "maximum": 100 },
+    "ats_cycles":    { "type": "integer", "minimum": 0, "maximum": 10 },
+    "salary_target": { "type": ["string", "integer", "null"] },
+    "salary_floor":  { "type": "integer", "minimum": 0 },
+    "salary_listed": { "type": ["string", "integer", "null"] },
+    "location":      { "type": ["string", "null"] },
+    "remote":        { "type": ["boolean", "null"] },
+    "source":        { "enum": ["LinkedIn", "Indeed", "JobRight", "Recruiter", "Direct", "Referral", "Other", "Unknown"] },
+    "url":           { "type": ["string", "null"] },
+    "contact_person":{ "type": ["string", "null"] },
+    "jd_file":       { "type": "string" },
+    "follow_up_date":{ "type": ["string", "null"] },
+    "follow_up_sent":{ "type": "boolean" },
+    "applied_date":  { "type": ["string", "null"] },
+    "tags":          { "type": "array", "items": { "type": "string" } },
+    "run_history":   {
+      "type": "array",
+      "description": "Append-only log of agent runs touching this application.",
+      "items": {
+        "type": "object",
+        "required": ["run_id", "agent", "started_at", "status"],
+        "properties": {
+          "run_id":     { "type": "string" },
+          "agent":      { "type": "string" },
+          "started_at": { "type": "string" },
+          "ended_at":   { "type": ["string", "null"] },
+          "status":     { "enum": ["running", "ok", "failed", "aborted"] },
+          "cost_usd":   { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

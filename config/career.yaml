@@ -1,0 +1,98 @@
+# config/career.yaml — career-strategy rules (Go/No-Go gate, framing, statuses)
+# Mirrors and supersedes the rules in SHARED_PROTOCOL.md.
+schema_version: 1
+
+# Hard pre-filter — JD must clear these before any tailoring spend.
+go_no_go:
+  hard_pass_keywords:
+    - "5+ years Linux"
+    - "5+ years AIX"
+    - "advanced BGP"
+    - "advanced OSPF"
+    - "C# developer"
+    - "Java developer"
+    - "Software Engineer III"
+    - "SAP"
+    - "Oracle Apps DBA"
+  green_keywords:
+    - "Hybrid Identity"
+    - "Active Directory"
+    - "Entra ID"
+    - "Azure AD"
+    - "Google Workspace"
+    - "PowerShell"
+    - "SaaS Operations"
+    - "Endpoint Management"
+    - "Intune"
+    - "Jamf"
+    - "NOC"
+    - "MIM"
+    - "Identity Lifecycle"
+  yellow_keywords:    # bridge skills — frame as "Conceptual Logic"
+    - "Terraform"
+    - "Ansible"
+    - "Kubernetes"
+    - "Okta"
+    - "SRE"
+    - "Release Management"
+  salary_floor: 110000
+
+# Framing rules (lifted from SHARED_PROTOCOL.md §🏷️)
+framing:
+  okta: "managed Okta at scale"          # NOT "migrated away from Okta"
+  iac:  "Conceptual Logic"               # never "Expert in Terraform"
+  university_status: "mention without specifying In Progress / completion"
+  identity_emphasis: ["Entra ID", "Hybrid Identity", "Zero-Touch automation"]
+  stabilizer_persona: "25+ years, Security+ (IAT II), NOC leadership of 14 engineers"
+
+# Resume fabrication rules (strict — see SHARED_PROTOCOL.md §📝)
+fabrication:
+  golden_rule: "If you can't credibly explain it in a phone screen, don't write it on the resume."
+  allowed:
+    - "reorder bullets to match JD priority"
+    - "compress / expand bullet text for clarity"
+    - "logic-transfer framing for documented yellow stack"
+    - "emphasize relevant, downplay irrelevant"
+    - "use exact JD phrases for actual work performed"
+    - "adjust title in header to match JD title"
+  forbidden:
+    - "claim hands-on experience with tools never used"
+    - "claim production work where only training/POC happened"
+    - "add certs not in master resume"
+    - "invent metrics"
+    - "future tense (\"will learn\")"
+    - "claim Ansible production automation if not in master resume"
+    - "claim advanced Kubernetes beyond conceptual"
+    - "claim Okta Workflows expertise"
+  yellow_stack_logic_transfer_max_months_hands_on: 6
+
+# 13-stage pipeline (mirrors STATUS_LEGEND.md)
+status_pipeline:
+  - "📋 Intake Complete"
+  - "🟢 Green Light"
+  - "🟡 Yellow"
+  - "🔴 Hard Pass"
+  - "✍️ Tailoring"
+  - "🎯 ATS Pass"
+  - "📨 Submitted"
+  - "🤝 Recruiter Screen"
+  - "🧠 Tech Interview"
+  - "👔 Final Round"
+  - "💼 Offer"
+  - "❌ Rejected"
+  - "🗄️ Closed"
+
+# ATS scoring
+ats:
+  passing_score: 85
+  borderline_min: 79
+  max_loop_cycles: 3   # blueprint §14.5
+
+# Two-page resume enforcement (blueprint §11)
+resume_layout:
+  max_pages: 2
+  body_font_min_pt: 9.5
+  body_font_max_pt: 11.0
+  margins_min_inches: 0.45
+  line_height_min: 1.18
+  cut_candidate_count: 5   # surface N lowest-ranked bullets when overflow remains

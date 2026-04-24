@@ -8,27 +8,65 @@ node_modules/
 # OS-specific files
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 
 # Sensitive data (credentials, API keys)
 *.env
+.env
+.env.*
+!.env.example
 *.secret
 *.pem
 *.key
+secrets/
 
-# Logs
+# v3 ephemeral state (NEVER commit — regenerated per run)
+.runs/
+logs/
+backups/
+*.lock
+.lockfile
+
+# Python build/cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Logs (top-level *.log + nested)
 *.log
- 
-# OS generated files
-Thumbs.db
-ehthumbs.db
-Desktop.ini
- 
+**/*.log
+
 # Temporary files
 *.tmp
 *.temp
+*.bak
+*~
 
 # Editor/IDE specific files
 .vscode/
 .idea/
 *.swp
 *.swo
+
+# Obsidian workspace state (per-user, not portable)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Generated outputs (regenerable from source MD)
+*.docx.tmp
+*.pdf.tmp
+
+# v3 scratch / runtime
+runtime/__cache__/
+.cache/

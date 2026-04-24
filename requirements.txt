@@ -1,2 +1,21 @@
-python-docx>=0.8.10
-pypandoc==1.13
+# --- Core (required) ---------------------------------------------------------
+PyYAML>=6.0          # config + state files
+jsonschema>=4.20     # schema validation (config + frontmatter)
+
+# --- Document conversion (optional, but on the happy path) -------------------
+markdown>=3.5        # MD -> HTML preprocessing
+weasyprint>=60.0     # HTML -> PDF (resume rendering)
+python-docx>=1.0     # MD -> DOCX (resume rendering)
+
+# --- Model adapters (optional — only needed for the providers you use) -------
+anthropic>=0.30      # Claude adapter
+# openai>=1.30       # uncomment when openai adapter is wired
+# google-generativeai>=0.5  # uncomment when gemini adapter is wired
+
+# --- TUI (round-2 work; install when ready) ----------------------------------
+# textual>=0.60
+# textual-plotext>=0.2
+
+# --- Dev / test --------------------------------------------------------------
+pytest>=7.4
+rich>=13.7           # prettier CLI output

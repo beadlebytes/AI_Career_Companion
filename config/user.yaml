@@ -1,0 +1,46 @@
+# config/user.yaml — user-specific settings written by the setup wizard
+# Schema-validated against config/schema/user.schema.json
+schema_version: 1
+
+# Wizard sets this to true on first successful run
+setup_complete: false
+
+identity:
+  name: ""
+  email: ""
+  location: ""             # e.g. "Phoenix, AZ" or "Remote (US)"
+  preferred_pronouns: ""
+
+career:
+  persona: ""              # e.g. "Stabilizer" / "Builder" — see SHARED_PROTOCOL.md
+  experience_years: 0
+  target_roles: []         # e.g. ["Identity Engineer", "SaaS Ops Lead"]
+  target_industries: []
+  current_title: ""
+  open_to_relocation: false
+  remote_pref: "any"       # any | remote | hybrid | onsite
+
+salary:
+  floor: 110000            # hard pre-filter — JD below this triggers gate
+  aspiration: 150000
+  currency: "USD"
+
+preferences:
+  tutorial_mode: true      # explanatory tone in CLI/TUI
+  ats_threshold: 85        # blueprint §14.5 — passing score
+  ats_max_cycles: 3        # blueprint §14.5 — auto-loop cap
+  default_resume_style: "default"   # name of folder under assets/resume-styles/
+  default_theme: "dark"             # filename in themes/ (no extension)
+
+# Source of truth pointers (vault-resident — populated by resume-import)
+profile_pointers:
+  master_resume: "vault/200-Profile/Master_Resume.md"
+  skills_master: "vault/200-Profile/Skills_Master.md"
+  stories_dir:   "vault/200-Profile/stories"
+  outreach_dir:  "vault/200-Profile/outreach-templates"
+
+# Privacy / scope
+privacy:
+  share_outcome_data: false   # opt-in for telemetry (none today)
+  store_jd_text: true
+  redact_pii_in_logs: true

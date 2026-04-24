@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-career-companion/schema/state-envelope.schema.json",
+  "title": "State envelope (.runs/<run-id>/NN_step.yaml)",
+  "description": "Every scratch state file from a skill or script call wears this envelope. Idempotent + resumable.",
+  "type": "object",
+  "required": ["envelope_version", "run_id", "step", "skill", "schema", "status"],
+  "properties": {
+    "envelope_version": { "type": "integer", "const": 1 },
+    "run_id":  { "type": "string", "pattern": "^run-[0-9]{8}-[0-9]{6}-[a-f0-9]{6}$" },
+    "step":    { "type": "integer", "minimum": 0 },
+    "skill":   { "type": "string", "minLength": 1 },
+    "agent":   { "type": ["string", "null"] },
+    "schema":  { "type": "string", "description": "Logical name of payload schema, e.g. 'jd-parsed.v1'." },
+    "status":  { "enum": ["ok", "warn", "error", "skipped", "running"] },
+    "started_at": { "type": "string" },
+    "ended_at":   { "type": ["string", "null"] },
+    "duration_ms":{ "type": "integer", "minimum": 0 },
+    "cost_usd":   { "type": "number",  "minimum": 0 },
+    "model":      { "type": ["string", "null"] },
+    "tier":       { "enum": ["none", "tier1", "tier2", null] },
+    "inputs":     { "type": "object", "description": "References (paths, run-step ids) to upstream inputs." },
+    "payload":    { "type": "object", "description": "Skill-specific data — schema-validated externally." },
+    "warnings":   { "type": "array", "items": { "type": "string" } },
+    "errors":     { "type": "array", "items": { "type": "string" } },
+    "next":       { "type": ["string", "null"], "description": "Suggested next skill (advisory)." }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,46 @@
+# config/portals.yaml — scraping subsystem (blueprint §12)
+# Schema-validated against config/schema/portals.schema.json
+# Feature-flagged in app.yaml (features.scrapers). OFF by default.
+schema_version: 1
+
+# Global ethics
+ethics:
+  respect_robots_txt: true
+  rate_limit_seconds: 3
+  user_agent: "AICareerCompanion/3.0 (+contact: jefferson.beadle@gmail.com)"
+  max_pages_per_run: 50
+
+# Auto-apply guard — blueprint §12 — DO NOT REMOVE
+auto_apply:
+  permanently_disabled: true
+  reason: "Auto-application is a hard ethical line. Always present-to-user-then-submit-manually."
+
+# Credentials are stored in the OS keyring; never in this file.
+credentials:
+  backend: "keyring"
+  service_namespace: "ai-career-companion"
+
+# Portal definitions
+portals:
+  greenhouse:
+    enabled: false
+    parser_module: "scrapers.greenhouse"
+    requires_login: false
+  lever:
+    enabled: false
+    parser_module: "scrapers.lever"
+    requires_login: false
+  ashby:
+    enabled: false
+    parser_module: "scrapers.ashby"
+    requires_login: false
+  custom:
+    enabled: false
+    parser_module: "scrapers.custom"
+    requires_login: true   # e.g. saved-job dashboards
+
+# Storage of fetched JD HTML before normalisation
+storage:
+  raw_html_dir: "scrapers/storage/raw"
+  parsed_dir:   "scrapers/storage/parsed"
+  retention_days: 14

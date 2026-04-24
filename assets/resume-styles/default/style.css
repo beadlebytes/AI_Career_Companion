@@ -1,0 +1,65 @@
+/* assets/resume-styles/default/style.css
+   Default resume style. Tuned to fit a typical mid-career resume on 2 pages.
+   The enforce-two-page step adjusts these knobs in narrow ranges (see config/career.yaml). */
+
+@page {
+    size: Letter;
+    margin: 0.55in 0.6in 0.55in 0.6in;
+}
+
+html {
+    font-family: 'Helvetica Neue', 'Calibri', Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.22;
+    color: #111;
+}
+
+body { margin: 0; padding: 0; }
+
+/* --- name/header ----------------------------------------------------- */
+h1 {
+    font-size: 18pt;
+    margin: 0 0 2pt 0;
+    letter-spacing: 0.3pt;
+    color: #111;
+}
+h1 + p, h1 + em {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0 0 8pt 0;
+}
+
+/* --- section headers ------------------------------------------------- */
+h2 {
+    font-size: 11.5pt;
+    margin: 10pt 0 3pt 0;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+    color: #2a3140;
+    border-bottom: 0.6pt solid #555;
+    padding-bottom: 1pt;
+}
+
+/* --- role headers ---------------------------------------------------- */
+h3 {
+    font-size: 10.5pt;
+    margin: 5pt 0 1pt 0;
+    color: #1a1a1a;
+}
+h3 + p { margin: 0 0 3pt 0; color: #555; font-style: italic; font-size: 9.5pt; }
+
+/* --- bullets --------------------------------------------------------- */
+ul {
+    margin: 1pt 0 6pt 16pt;
+    padding: 0;
+}
+li {
+    margin: 0 0 1pt 0;
+}
+
+/* --- general --------------------------------------------------------- */
+p { margin: 0 0 4pt 0; }
+strong { color: #000; }
+em { color: #444; }
+
+a { color: #1a4ea0; text-decoration: none; }

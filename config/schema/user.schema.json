@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-career-companion/schema/user.schema.json",
+  "title": "User configuration",
+  "type": "object",
+  "required": ["schema_version", "setup_complete", "identity", "career", "salary"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "setup_complete": { "type": "boolean" },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "name":               { "type": "string" },
+        "email":              { "type": "string" },
+        "location":           { "type": "string" },
+        "preferred_pronouns": { "type": "string" }
+      }
+    },
+    "career": {
+      "type": "object",
+      "properties": {
+        "persona":             { "type": "string" },
+        "experience_years":    { "type": "integer", "minimum": 0 },
+        "target_roles":        { "type": "array", "items": { "type": "string" } },
+        "target_industries":   { "type": "array", "items": { "type": "string" } },
+        "current_title":       { "type": "string" },
+        "open_to_relocation":  { "type": "boolean" },
+        "remote_pref":         { "enum": ["any", "remote", "hybrid", "onsite"] }
+      }
+    },
+    "salary": {
+      "type": "object",
+      "required": ["floor", "aspiration", "currency"],
+      "properties": {
+        "floor":      { "type": "integer", "minimum": 0 },
+        "aspiration": { "type": "integer", "minimum": 0 },
+        "currency":   { "type": "string", "minLength": 3, "maxLength": 3 }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "tutorial_mode":       { "type": "boolean" },
+        "ats_threshold":       { "type": "integer", "minimum": 0, "maximum": 100 },
+        "ats_max_cycles":      { "type": "integer", "minimum": 1, "maximum": 10 },
+        "default_resume_style":{ "type": "string" },
+        "default_theme":       { "type": "string" }
+      }
+    },
+    "profile_pointers": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "share_outcome_data":  { "type": "boolean" },
+        "store_jd_text":       { "type": "boolean" },
+        "redact_pii_in_logs":  { "type": "boolean" }
+      }
+    }
+  }
+}

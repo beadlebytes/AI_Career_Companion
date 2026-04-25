@@ -5,8 +5,8 @@ role: Identity Engineer
 company_slug: acme-federal-credit-union
 status: 📋 Intake Complete
 tier: 0
-verdict: Pending
-match_score: ''
+verdict: Green
+match_score: 82
 ats_score: 0
 ats_cycles: 0
 salary_target: ''
@@ -25,12 +25,49 @@ tags:
 - job_analysis
 - application
 run_history:
-- run_id: run-20260424-231036-7a86fc
+- run_id: run-20260425-000248-64b43d
   agent: intake
-  started_at: '2026-04-24T23:10:36.777532Z'
-  ended_at: '2026-04-24T23:10:36.777532Z'
+  started_at: '2026-04-25T00:02:49.668459Z'
+  ended_at: '2026-04-25T00:02:49.668459Z'
   status: ok
   cost_usd: 0.0
+jd_keywords:
+  hard_skills:
+  - active directory
+  - entra id
+  - powershell
+  - intune
+  - jamf
+  soft_skills:
+  - communication
+  - ownership
+  must_haves:
+  - 5+ years identity engineering
+  - azure ad / entra id
+  nice_to_haves:
+  - scim
+  - saml
+  - scripting
+  seniority_signals:
+  - senior
+  - lead
+  domain_keywords:
+  - identity
+  - iam
+  - sso
+  - mfa
+  tools:
+  - okta
+  - intune
+  - jamf
+  - powershell
+  low_confidence: false
+  notes: 'mock-62c273e1: canned jd-keywords response'
+strengths:
+- azure ad / entra id
+- powershell
+bridge_strategy: Lead with identity/SSO experience.
+confidence: high
 ---
 
 # Job Analysis: Identity Engineer at Acme Federal Credit Union

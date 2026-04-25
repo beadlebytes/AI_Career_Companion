@@ -1,82 +1,149 @@
 # config/models.yaml — model catalogue + tier routing
-# Schema-validated against config/schema/models.schema.json
+# ─────────────────────────────────────────────────────────────────────────────
+# HOW THIS FILE WORKS
+#
+# 1. `families` defines preset combinations (which model handles Tier 1, which
+#    handles Tier 2). The user picks ONE family at setup; `career config
+#    models` can change it later.
+# 2. `active_family` is the default. user.yaml -> models.family overrides it.
+# 3. `providers` is the catalogue — every provider listed here is callable.
+# 4. Per-skill overrides still live in skills.yaml when needed.
+#
+# Tier definitions (referenced by SKILL.md frontmatter):
+#   tier1 = cheap/fast — extraction, scoring, mechanical work
+#   tier2 = expensive/nuanced — narrative, persona, coaching
+#   none  = pure-Python skill, no LLM
+# ─────────────────────────────────────────────────────────────────────────────
+
 schema_version: 1
 
-# Default provider used when a skill has no explicit binding.
-default_provider: "mock"
+# ─── ACTIVE FAMILY ───────────────────────────────────────────────────────────
+# Default if user.yaml has no override. Run `career config models` to change.
+# Options: claude | claude-cheap | claude-balanced | openai | gemini | local | mock
+active_family: "claude"
 
-# Tier definitions — skills declare their tier; runtime resolves to a model.
-# Override per-skill via skills.yaml.bindings.
-tiers:
-  tier1:
-    description: "Cheap/fast — extraction, scoring, mechanical work."
-    primary: "claude-haiku"
-    fallback: "openai-gpt4o-mini"
-    max_tokens: 2048
-    temperature: 0.0
-  tier2:
-    description: "Expensive/nuanced — narrative, persona, coaching."
-    primary: "claude-opus"
-    fallback: "claude-sonnet"
-    max_tokens: 4096
-    temperature: 0.4
+# ─── FAMILIES ────────────────────────────────────────────────────────────────
+# Each family maps tier1/tier2 to a provider name listed under `providers:`.
+families:
 
-# Provider catalogue.
-# api_key fields read environment variables — never hardcode keys.
+  # The all-Claude default. Best quality. Requires ANTHROPIC_API_KEY.
+  claude:
+    description: "Claude — Haiku for Tier 1, Opus for Tier 2 (best balance)."
+    tier1: "claude-haiku"
+    tier2: "claude-opus"
+
+  # Haiku-only mode. ~10x cheaper than the default; weaker on narrative work.
+  claude-cheap:
+    description: "Claude Haiku for everything (cheapest Claude option)."
+    tier1: "claude-haiku"
+    tier2: "claude-haiku"
+
+  # Sonnet for Tier 2 instead of Opus — ~5x cheaper than Opus, near quality.
+  claude-balanced:
+    description: "Claude Haiku + Sonnet (cost-balanced; not as nuanced as Opus)."
+    tier1: "claude-haiku"
+    tier2: "claude-sonnet"
+
+  # OpenAI — requires OPENAI_API_KEY. Adapter is stubbed; finish runtime/adapters/openai.py to enable.
+  openai:
+    description: "OpenAI — gpt-4o-mini Tier 1, gpt-4o Tier 2 (adapter NOT YET WIRED)."
+    tier1: "openai-gpt4o-mini"
+    tier2: "openai-gpt4o"
+
+  # Google Gemini — requires GOOGLE_API_KEY. Adapter is stubbed.
+  gemini:
+    description: "Gemini Flash everywhere (adapter NOT YET WIRED)."
+    tier1: "gemini-flash"
+    tier2: "gemini-flash"
+
+  # Local Ollama — fully offline, no key. Quality varies by model.
+  local:
+    description: "Local Ollama (llama3.1:8b). Free + private. Adapter NOT YET WIRED."
+    tier1: "local-ollama"
+    tier2: "local-ollama"
+
+  # Mock — for tests & offline plumbing. Free, deterministic, canned answers.
+  mock:
+    description: "Mock provider (no real LLM). Tests + offline plumbing."
+    tier1: "mock"
+    tier2: "mock"
+
+# ─── PROVIDERS ───────────────────────────────────────────────────────────────
+# Catalogue of every provider any family can reference.
+# `api_key_env` reads from the environment — never hardcode keys here.
 providers:
+
   claude-haiku:
     adapter: "claude"
     model_id: "claude-haiku-4-5-20251001"
     api_key_env: "ANTHROPIC_API_KEY"
-    cost_per_1k_input: 0.0008
+    cost_per_1k_input:  0.0008
     cost_per_1k_output: 0.004
 
   claude-sonnet:
     adapter: "claude"
     model_id: "claude-sonnet-4-6"
     api_key_env: "ANTHROPIC_API_KEY"
-    cost_per_1k_input: 0.003
+    cost_per_1k_input:  0.003
     cost_per_1k_output: 0.015
 
   claude-opus:
     adapter: "claude"
     model_id: "claude-opus-4-6"
     api_key_env: "ANTHROPIC_API_KEY"
-    cost_per_1k_input: 0.015
+    cost_per_1k_input:  0.015
     cost_per_1k_output: 0.075
 
   openai-gpt4o-mini:
-    adapter: "openai"
+    adapter: "openai"      # stub — implement runtime/adapters/openai.py to enable
     model_id: "gpt-4o-mini"
     api_key_env: "OPENAI_API_KEY"
-    cost_per_1k_input: 0.00015
+    cost_per_1k_input:  0.00015
     cost_per_1k_output: 0.0006
 
+  openai-gpt4o:
+    adapter: "openai"
+    model_id: "gpt-4o"
+    api_key_env: "OPENAI_API_KEY"
+    cost_per_1k_input:  0.0025
+    cost_per_1k_output: 0.01
+
   gemini-flash:
-    adapter: "gemini"
+    adapter: "gemini"      # stub
     model_id: "gemini-2.5-flash"
     api_key_env: "GOOGLE_API_KEY"
-    cost_per_1k_input: 0.000075
+    cost_per_1k_input:  0.000075
     cost_per_1k_output: 0.0003
 
   local-ollama:
-    adapter: "local_ollama"
+    adapter: "local_ollama"  # stub
     model_id: "llama3.1:8b"
     base_url: "http://localhost:11434"
-    cost_per_1k_input: 0.0
+    cost_per_1k_input:  0.0
     cost_per_1k_output: 0.0
 
-  # Always-available zero-cost dummy used in tests and offline mode.
   mock:
     adapter: "mock"
     model_id: "mock-1.0"
-    cost_per_1k_input: 0.0
+    cost_per_1k_input:  0.0
     cost_per_1k_output: 0.0
 
-# Routing knobs
+# ─── TIER DEFAULTS (per-skill) ───────────────────────────────────────────────
+# These bound the *behavior* of a tier, not which model — that's `families`.
+tiers:
+  tier1:
+    max_tokens: 2048
+    temperature: 0.0
+    response_format_default: "json"
+  tier2:
+    max_tokens: 4096
+    temperature: 0.4
+    response_format_default: "text"
+
+# ─── ROUTING KNOBS ───────────────────────────────────────────────────────────
 routing:
   prefer_offline: false
-  fallback_on_error: true   # use tier.fallback if primary errors
+  fallback_on_error: true   # try other family member if primary errors
   retry_on_429: true
   retry_max: 3
   retry_backoff_seconds: 2

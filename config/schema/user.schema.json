@@ -47,6 +47,15 @@
         "default_theme":       { "type": "string" }
       }
     },
+    "models": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string",
+          "description": "User-selected model family. Empty string inherits from models.yaml -> active_family. Valid values match keys under models.yaml -> families (claude, claude-cheap, claude-balanced, openai, gemini, local, mock)."
+        }
+      }
+    },
     "profile_pointers": {
       "type": "object",
       "additionalProperties": { "type": "string" }

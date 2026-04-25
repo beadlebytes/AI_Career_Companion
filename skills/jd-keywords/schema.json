@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "jd-keywords output",
+  "type": "object",
+  "required": [
+    "hard_skills", "soft_skills", "must_haves", "nice_to_haves",
+    "seniority_signals", "domain_keywords", "certifications", "tools",
+    "low_confidence", "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "hard_skills":        { "type": "array", "items": { "type": "string" } },
+    "soft_skills":        { "type": "array", "items": { "type": "string" } },
+    "must_haves":         { "type": "array", "items": { "type": "string" } },
+    "nice_to_haves":      { "type": "array", "items": { "type": "string" } },
+    "seniority_signals":  { "type": "array", "items": { "type": "string" } },
+    "domain_keywords":    { "type": "array", "items": { "type": "string" } },
+    "certifications":     { "type": "array", "items": { "type": "string" } },
+    "tools":              { "type": "array", "items": { "type": "string" } },
+    "low_confidence":     { "type": "boolean" },
+    "notes":              { "type": "string" }
+  }
+}

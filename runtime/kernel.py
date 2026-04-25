@@ -67,16 +67,52 @@ class UserConfig:
     def salary_floor(self) -> int:    return int(self.raw["salary"]["floor"])
     @property
     def name(self) -> str:            return self.raw["identity"].get("name") or ""
+    @property
+    def model_family(self) -> str:
+        """User-selected family ('' means inherit from models.yaml)."""
+        return (self.raw.get("models") or {}).get("family") or ""
 
 
 @dataclass
 class ModelsConfig:
     raw: dict
+    user_family: str = ""        # set by load_kernel from user.yaml
+
+    @property
+    def active_family(self) -> str:
+        """User override wins over models.yaml -> active_family."""
+        return self.user_family or self.raw.get("active_family") or "mock"
+
+    def family(self, name: str | None = None) -> dict:
+        fam = name or self.active_family
+        families = self.raw.get("families") or {}
+        if fam not in families:
+            raise ValueError(
+                f"Unknown family {fam!r}. Available: {sorted(families)}"
+            )
+        return families[fam]
+
+    def family_names(self) -> list[str]:
+        return sorted((self.raw.get("families") or {}).keys())
+
     def tier_default(self, tier: str) -> str | None:
+        """Return the provider name for a tier under the active family."""
         if tier in {"none", None}: return None
-        return self.raw["tiers"][tier]["primary"]
+        fam = self.family()
+        prov = fam.get(tier)
+        if not prov:
+            raise ValueError(f"Family {self.active_family!r} has no provider for tier {tier!r}")
+        return prov
+
+    def tier_settings(self, tier: str) -> dict:
+        """Tier-level knobs (max_tokens, temperature, response_format_default)."""
+        return (self.raw.get("tiers") or {}).get(tier, {})
+
     def provider(self, name: str) -> dict:
-        return self.raw["providers"][name]
+        providers = self.raw.get("providers") or {}
+        if name not in providers:
+            raise ValueError(f"Unknown provider {name!r}. Listed: {sorted(providers)}")
+        return providers[name]
 
 
 @dataclass
@@ -188,11 +224,12 @@ def load_kernel(*, mint_run: bool = False) -> Kernel:
     _validate(app_data,  sch / "app.schema.json")
     _validate(user_data, sch / "user.schema.json")
 
+    user_cfg = UserConfig(user_data)
     k = Kernel(
         root=root,
         app=AppConfig(app_data),
-        user=UserConfig(user_data),
-        models=ModelsConfig(models_data),
+        user=user_cfg,
+        models=ModelsConfig(models_data, user_family=user_cfg.model_family),
         career=CareerConfig(career_data),
         skills=SkillsConfig(skills_data),
         portals=PortalsConfig(portals_data),
@@ -208,7 +245,11 @@ def load_kernel(*, mint_run: bool = False) -> Kernel:
 if __name__ == "__main__":
     k = load_kernel()
     print(f"{k.app.name} v{k.app.version}")
-    print(f"  root:           {k.root}")
-    print(f"  setup_complete: {k.user.setup_complete}")
-    print(f"  vault:          {k.vault_dir()}")
-    print(f"  runs:           {k.runs_dir()}")
+    print(f"  root:            {k.root}")
+    print(f"  setup_complete:  {k.user.setup_complete}")
+    print(f"  vault:           {k.vault_dir()}")
+    print(f"  runs:            {k.runs_dir()}")
+    print(f"  active_family:   {k.models.active_family}")
+    print(f"  available:       {', '.join(k.models.family_names())}")
+    print(f"  tier1 provider:  {k.models.tier_default('tier1')}")
+    print(f"  tier2 provider:  {k.models.tier_default('tier2')}")

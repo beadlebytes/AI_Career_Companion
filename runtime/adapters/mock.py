@@ -1,7 +1,8 @@
 """Mock adapter — deterministic, offline, free.
 
 Used in tests and when no API key is set so the entire stack runs end-to-end
-without spending a cent. Returns canned responses keyed off the user prompt.
+without spending a cent. For JSON requests, returns canned, schema-conforming
+responses keyed off recognizable skill markers in the system prompt.
 """
 from __future__ import annotations
 
@@ -18,14 +19,8 @@ class MockAdapter(BaseAdapter):
     def call(self, req: ModelCall) -> ModelResponse:
         digest = hashlib.sha256((req.system + "|" + req.user).encode("utf-8")).hexdigest()[:8]
         if req.response_format == "json":
-            text = json.dumps({
-                "ok": True,
-                "echo_chars": len(req.user),
-                "digest": digest,
-                "note": "mock-adapter response",
-            })
+            text = self._canned_json(req.system, req.user, digest)
         else:
-            # Heuristic: if user asked for keywords, give a small list.
             if re.search(r"keyword", req.user, re.I):
                 text = "active directory, entra id, powershell, intune, jamf"
             else:
@@ -41,3 +36,37 @@ class MockAdapter(BaseAdapter):
             raw={"mock": True, "digest": digest},
             finish_reason="stop",
         )
+
+    @staticmethod
+    def _canned_json(system: str, user: str, digest: str) -> str:
+        s = (system or "").lower()
+        if "must_haves" in s and "hard_skills" in s and "low_confidence" in s:
+            return json.dumps({
+                "hard_skills": ["active directory", "entra id", "powershell", "intune", "jamf"],
+                "soft_skills": ["communication", "ownership"],
+                "must_haves": ["5+ years identity engineering", "azure ad / entra id"],
+                "nice_to_haves": ["scim", "saml", "scripting"],
+                "seniority_signals": ["senior", "lead"],
+                "domain_keywords": ["identity", "iam", "sso", "mfa"],
+                "certifications": [],
+                "tools": ["okta", "intune", "jamf", "powershell"],
+                "low_confidence": False,
+                "notes": "mock-" + digest + ": canned jd-keywords response",
+            })
+        if "verdict" in s and "match_score" in s and "bridge_strategy" in s:
+            return json.dumps({
+                "verdict": "Green",
+                "match_score": 82,
+                "strengths": ["azure ad / entra id", "powershell"],
+                "gaps": [],
+                "bridge_strategy": "Lead with identity/SSO experience.",
+                "confidence": "high",
+                "rationale": "mock-" + digest + ": canned skills-check Green verdict",
+                "hard_pass_triggers": [],
+            })
+        return json.dumps({
+            "ok": True,
+            "echo_chars": len(user),
+            "digest": digest,
+            "note": "mock-adapter response",
+        })

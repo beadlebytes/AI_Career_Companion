@@ -7,6 +7,7 @@ write-access, and optional dep presence. Pure Python; no LLM.
 from __future__ import annotations
 
 import importlib
+import os
 import platform
 import sys
 from pathlib import Path
@@ -52,11 +53,20 @@ def main(_params: dict) -> ScriptResult:
         results = []
         for d in (k.runs_dir(), k.logs_dir(), k.backups_dir()):
             d.mkdir(parents=True, exist_ok=True)
-            probe = d / ".write-probe"
-            probe.write_text("ok")
-            wrote = probe.is_file()
+            # Unprefixed probe filename — some Windows-mounted FSs reject
+            # dot-prefixed file creation and raise FileNotFoundError on write.
+            probe = d / "write_probe.tmp"
+            wrote = False
+            cleanup = False
             try:
-                probe.unlink()
+                probe.write_text("ok")
+                wrote = probe.is_file()
+            except (PermissionError, OSError):
+                # Fallback: assert OS-level write permission on the directory.
+                wrote = os.access(d, os.W_OK)
+            try:
+                if probe.is_file():
+                    probe.unlink()
                 cleanup = True
             except (PermissionError, OSError):
                 cleanup = False

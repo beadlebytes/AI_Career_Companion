@@ -137,3 +137,47 @@ DataTable > .datatable--even-row {
     color: #666666;
     background: #16213e;
 }
+
+/* ── Main menu ──────────────────────────────────────────────────── */
+
+#menu-spacer {
+    height: 3;
+}
+
+#menu-title {
+    height: 1;
+    padding: 0 1;
+    color: #a8d8ea;
+    text-style: bold;
+}
+
+#menu-rule {
+    height: 1;
+    padding: 0 1;
+    color: #0f3460;
+}
+
+#menu-list {
+    height: auto;
+    max-height: 10;
+    background: #1a1a2e;
+    border: none;
+    padding: 0 1;
+}
+
+#menu-list > ListItem {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 0 1;
+    height: 2;
+}
+
+#menu-list > ListItem:hover {
+    background: #162447;
+}
+
+#menu-list > ListItem.--highlight {
+    background: #0f3460;
+    color: #ffffff;
+    text-style: bold;
+}

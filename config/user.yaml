@@ -1,35 +1,35 @@
-schema_version: 1
-setup_complete: false
+career:
+  current_title: ''
+  experience_years: 0
+  open_to_relocation: false
+  persona: ''
+  remote_pref: any
+  target_industries: []
+  target_roles: []
 identity:
-  name: ''
   email: ''
   location: ''
+  name: ''
   preferred_pronouns: ''
-career:
-  persona: ''
-  experience_years: 0
-  target_roles: []
-  target_industries: []
-  current_title: ''
-  open_to_relocation: false
-  remote_pref: any
-salary:
-  floor: 110000
-  aspiration: 150000
-  currency: USD
+models:
+  family: claude-cli
 preferences:
-  tutorial_mode: true
-  ats_threshold: 85
   ats_max_cycles: 3
+  ats_threshold: 85
   default_resume_style: default
   default_theme: dark
-models:
-  family: mock
-profile_pointers:
-  master_resume: vault/200-Profile/Master_Resume.md
-  skills_master: vault/200-Profile/Skills_Master.md
-  stories_dir: vault/200-Profile/stories
-  outreach_dir: vault/200-Profile/outreach-templates
+  tutorial_mode: true
 privacy:
   share_outcome_data: false
   store_jd_text: true
+profile_pointers:
+  master_resume: vault/200-Profile/Master_Resume.md
+  outreach_dir: vault/200-Profile/outreach-templates
+  skills_master: vault/200-Profile/Skills_Master.md
+  stories_dir: vault/200-Profile/stories
+salary:
+  aspiration: 150000
+  currency: USD
+  floor: 110000
+schema_version: 1
+setup_complete: false

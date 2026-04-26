@@ -13,7 +13,7 @@ from textual.containers import Vertical
 from textual.widgets import DataTable, Footer, Header, Static
 
 from .data import ApplicationRow, get_mode_info, load_applications
-from .screens import CommandOutputScreen, ConfigScreen
+from .screens import CommandOutputScreen, ConfigScreen, MainMenuScreen
 
 ROOT  = Path(__file__).resolve().parents[1]
 VAULT = ROOT / "vault"
@@ -39,7 +39,8 @@ class PipelineApp(App):
     ]
 
     BINDINGS = [
-        Binding("q",      "quit",             "Quit"),
+        Binding("q",      "main_menu",        "Menu"),
+        Binding("escape", "main_menu",        "Menu", show=False),
         Binding("a",      "run_apply",        "Apply"),
         Binding("v",      "run_evaluate",     "Evaluate"),
         Binding("s",      "run_status",       "Status"),
@@ -222,6 +223,17 @@ class PipelineApp(App):
                 severity="information",
                 timeout=8,
             )
+
+    def action_main_menu(self) -> None:
+        """Push the main menu. Dismiss result=True means exit the app."""
+        def _on_menu_dismiss(exit_app: object) -> None:
+            if exit_app:
+                self.exit()
+            else:
+                # Returning to dashboard — refresh banner and table
+                self._set_mode_banner()
+                self._populate_table()
+        self.push_screen(MainMenuScreen(), callback=_on_menu_dismiss)
 
     def action_open_config(self) -> None:
         """Open the AI provider config screen."""

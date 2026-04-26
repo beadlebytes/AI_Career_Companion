@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "verify-output",
+  "description": "Post-mutation drift and fabrication check result",
+  "type": "object",
+  "required": [
+    "drift_detected",
+    "intent_satisfied",
+    "drift_items",
+    "fabrication_risk",
+    "verdict",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "drift_detected": {
+      "type": "boolean",
+      "description": "True if any out-of-scope field changes were found"
+    },
+    "intent_satisfied": {
+      "type": "boolean",
+      "description": "True if the skill accomplished its declared purpose"
+    },
+    "drift_items": {
+      "type": "array",
+      "description": "List of specific field-level drift observations",
+      "items": { "type": "string" },
+      "maxItems": 10
+    },
+    "fabrication_risk": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high"],
+      "description": "Risk level that skill output contains hallucinated facts"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "warn", "fail"],
+      "description": "pass=clean, warn=minor issues usable with review, fail=reject output"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Short summary of the most important finding"
+    }
+  }
+}

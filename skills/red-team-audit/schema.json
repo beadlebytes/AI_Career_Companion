@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "red-team-audit",
+  "description": "FORCE-framework adversarial audit result",
+  "type": "object",
+  "required": [
+    "verdict",
+    "failure_points",
+    "fabrication_risks",
+    "unknowns",
+    "mandatory_fixes",
+    "trust_score",
+    "warnings",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["viable", "borderline", "doubtful"],
+      "description": "Overall adversarial verdict"
+    },
+    "failure_points": {
+      "type": "array",
+      "description": "3-5 specific failure points identified by the auditor",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["category", "claim", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "seniority_mismatch",
+              "skill_gap",
+              "narrative_weakness",
+              "fabrication_risk",
+              "culture_mismatch",
+              "structural_flaw"
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "description": "Quoted or paraphrased text from the resume being challenged"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why this fails under adversarial scrutiny"
+          }
+        }
+      }
+    },
+    "fabrication_risks": {
+      "type": "array",
+      "description": "Claims that won't survive a technical phone screen",
+      "items": {
+        "type": "object",
+        "required": ["claim", "risk_level", "recommendation"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": { "type": "string" },
+          "risk_level": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "recommendation": {
+            "type": "string",
+            "description": "What to do: remove, qualify, or add evidence"
+          }
+        }
+      },
+      "maxItems": 5
+    },
+    "unknowns": {
+      "type": "array",
+      "description": "Hidden risks the auditor cannot verify from the inputs",
+      "items": {
+        "type": "object",
+        "required": ["item", "why_uncertain"],
+        "additionalProperties": false,
+        "properties": {
+          "item": { "type": "string" },
+          "why_uncertain": { "type": "string" }
+        }
+      },
+      "maxItems": 4
+    },
+    "mandatory_fixes": {
+      "type": "array",
+      "description": "Changes the candidate must make before submitting",
+      "items": {
+        "type": "object",
+        "required": ["fix", "priority"],
+        "additionalProperties": false,
+        "properties": {
+          "fix": { "type": "string" },
+          "priority": {
+            "type": "string",
+            "enum": ["critical", "high", "medium"]
+          }
+        }
+      },
+      "maxItems": 6
+    },
+    "trust_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "0-100: confidence application holds under adversarial scrutiny. 80+=submit, 60-79=fix, <60=rework"
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Non-blocking notices",
+      "items": { "type": "string" },
+      "maxItems": 4
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional internal notes",
+      "maxLength": 240
+    }
+  }
+}

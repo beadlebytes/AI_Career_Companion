@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "interview-prep",
+  "description": "Structured interview cheat sheet output",
+  "type": "object",
+  "required": [
+    "likely_questions",
+    "story_map",
+    "technical_prep",
+    "culture_prep",
+    "questions_for_them",
+    "cheat_sheet_md",
+    "warnings",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "likely_questions": {
+      "type": "array",
+      "description": "5-7 most likely interview questions for this role",
+      "minItems": 5,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["question", "category", "why_likely"],
+        "additionalProperties": false,
+        "properties": {
+          "question": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["behavioral", "technical", "situational", "cultural", "competency"]
+          },
+          "why_likely": {
+            "type": "string",
+            "description": "One sentence explaining why this question is likely for this specific role"
+          }
+        }
+      }
+    },
+    "story_map": {
+      "type": "array",
+      "description": "Maps behavioral/situational questions to STAR stories",
+      "items": {
+        "type": "object",
+        "required": ["question_category", "headline"],
+        "additionalProperties": false,
+        "properties": {
+          "question_category": { "type": "string" },
+          "star_id": {
+            "type": ["string", "null"],
+            "description": "ID from star_stories_json, or null if template"
+          },
+          "headline": {
+            "type": "string",
+            "description": "One-line STAR story headline for quick recall"
+          },
+          "talking_points": {
+            "type": "array",
+            "description": "3-4 bullet points: Situation, Task, Action, Result",
+            "items": { "type": "string" },
+            "minItems": 3,
+            "maxItems": 4
+          },
+          "template": {
+            "type": ["string", "null"],
+            "description": "Filled-in template if no matching story exists"
+          }
+        }
+      },
+      "maxItems": 5
+    },
+    "technical_prep": {
+      "type": "array",
+      "description": "3-5 technical topics the interviewer will probe",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["topic", "depth_required", "your_angle"],
+        "additionalProperties": false,
+        "properties": {
+          "topic": { "type": "string" },
+          "depth_required": {
+            "type": "string",
+            "enum": ["deep", "working", "awareness"],
+            "description": "deep=must architect it, working=must configure/debug it, awareness=just know what it is"
+          },
+          "your_angle": {
+            "type": "string",
+            "description": "How to frame your answer using resume evidence"
+          }
+        }
+      }
+    },
+    "culture_prep": {
+      "type": "object",
+      "description": "Cultural fit preparation notes",
+      "required": ["tone", "key_signals", "what_to_emphasize"],
+      "additionalProperties": false,
+      "properties": {
+        "tone": {
+          "type": "string",
+          "description": "Recommended conversational tone for this company: e.g. collaborative, direct, formal"
+        },
+        "key_signals": {
+          "type": "array",
+          "description": "2-3 cultural values or signals to mirror in answers",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "what_to_emphasize": {
+          "type": "string",
+          "description": "What aspect of your background to foreground for this company"
+        }
+      }
+    },
+    "questions_for_them": {
+      "type": "array",
+      "description": "3-5 smart questions to ask the interviewer",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": { "type": "string" }
+    },
+    "cheat_sheet_md": {
+      "type": "string",
+      "description": "Formatted Markdown cheat sheet, max 400 words"
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 5
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 240
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "funnel-analyze output",
+  "type": "object",
+  "required": ["pipeline_health", "top_priority", "action_items", "risks", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "pipeline_health": {
+      "type": "string",
+      "enum": ["strong", "adequate", "thin", "stalled"]
+    },
+    "top_priority": {
+      "type": ["string", "null"],
+      "description": "company_slug to focus on now, or null if pipeline is empty."
+    },
+    "action_items": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["slug", "action", "urgency"],
+        "additionalProperties": false,
+        "properties": {
+          "slug":    { "type": "string" },
+          "action":  { "type": "string", "maxLength": 80 },
+          "urgency": { "type": "string", "enum": ["today", "this-week", "next-week"] }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string" }
+    },
+    "summary": {
+      "type": "string",
+      "description": "2-3 sentence strategic brief. Plain prose."
+    }
+  }
+}

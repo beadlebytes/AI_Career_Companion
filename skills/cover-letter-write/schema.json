@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cover-letter-write output",
+  "type": "object",
+  "required": [
+    "cover_letter_body", "tone", "anchor_stories",
+    "company_insight", "word_count", "warnings", "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "cover_letter_body": {
+      "type": "string",
+      "minLength": 100,
+      "description": "Complete cover letter in plain Markdown (no YAML frontmatter). 280-420 words."
+    },
+    "tone": {
+      "type": "string",
+      "enum": ["enterprise", "growth-stage", "startup"],
+      "description": "Tone chosen based on company signals."
+    },
+    "anchor_stories": {
+      "type": "array",
+      "description": "Titles of STAR stories drawn upon (empty if none used).",
+      "items": { "type": "string" }
+    },
+    "company_insight": {
+      "type": "string",
+      "description": "One sentence: what company research detail was woven into the opening hook."
+    },
+    "word_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Approximate word count of cover_letter_body."
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Fabrication-risk flags or length warnings. Empty list if none.",
+      "items": { "type": "string" }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Short strategy summary (<=80 words): tone rationale, anchor story, company insight used."
+    }
+  }
+}

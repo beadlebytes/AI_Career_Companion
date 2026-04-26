@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "career-director output",
+  "type": "object",
+  "required": ["brief"],
+  "additionalProperties": false,
+  "properties": {
+    "brief": {
+      "type": "string",
+      "minLength": 50,
+      "description": "Strategic pipeline brief, 150-220 words, plain prose, 3-4 paragraphs."
+    }
+  }
+}

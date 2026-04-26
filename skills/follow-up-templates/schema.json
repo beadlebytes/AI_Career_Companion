@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "follow-up-templates",
+  "description": "Personalized follow-up message output",
+  "type": "object",
+  "required": [
+    "template_name",
+    "message_subject",
+    "message_body",
+    "best_channel",
+    "rationale",
+    "send_by_date",
+    "next_follow_up_date",
+    "warnings",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "template_name": {
+      "type": "string",
+      "enum": [
+        "7-day-check-in",
+        "14-day-follow-up",
+        "post-phone-screen",
+        "post-technical",
+        "post-final-round",
+        "offer-negotiation-prep",
+        "after-rejection",
+        "proactive-interest"
+      ],
+      "description": "Which template was selected"
+    },
+    "message_subject": {
+      "type": "string",
+      "description": "Email subject line (also works as LinkedIn message opener)"
+    },
+    "message_body": {
+      "type": "string",
+      "description": "3-5 sentence personalized follow-up message, ready to copy/paste"
+    },
+    "best_channel": {
+      "type": "string",
+      "enum": ["email", "linkedin", "phone"],
+      "description": "Recommended send channel for this context"
+    },
+    "rationale": {
+      "type": "string",
+      "description": "One sentence: why this template and channel now",
+      "maxLength": 200
+    },
+    "send_by_date": {
+      "type": "string",
+      "description": "ISO date — ideal day to send (today or soon)",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "next_follow_up_date": {
+      "type": ["string", "null"],
+      "description": "ISO date — when to follow up again if no response (null if not applicable)",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 4
+    },
+    "notes": {
+      "type": "string",
+      "description": "Internal notes for the agent",
+      "maxLength": 240
+    }
+  }
+}

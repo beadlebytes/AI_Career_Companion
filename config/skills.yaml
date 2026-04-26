@@ -26,7 +26,9 @@ bindings:
   # --- analysis (Tier 1 — extraction / scoring)
   jd-keywords:             { tier: "tier1", provider: null }
   skills-check:            { tier: "tier1", provider: null }
-  ats-eval:                { tier: "tier1", provider: null }
+  ats-eval:                { tier: "tier1", provider: null }   # legacy v0 skill (kept for reference)
+  ats-score:               { tier: "tier1", provider: null }   # v3 semantic-overlap pass (post-Tier-0)
+  ats-keyword-score:       { tier: "none",  provider: null }   # bin/ats_keyword_score.py — no LLM
   bullet-rank:             { tier: "tier1", provider: null }
   funnel-analyst:          { tier: "tier1", provider: null }
   company-research:        { tier: "tier1", provider: null }
@@ -34,15 +36,22 @@ bindings:
   # --- generation / coaching (Tier 2 — narrative / persona)
   bullet-rewrite:          { tier: "tier2", provider: null }
   cover-letter:            { tier: "tier2", provider: null }
+  cover-letter-write:      { tier: "tier2", provider: null }
   outreach-draft:          { tier: "tier2", provider: null }
   interview-prep:          { tier: "tier2", provider: null }
+  follow-up-templates:     { tier: "tier2", provider: null }
   hr-review:               { tier: "tier2", provider: null }
   red-team-audit:          { tier: "tier2", provider: null }
   career-director:         { tier: "tier2", provider: null }
-
   # --- output validation (Tier 1 mostly; semantic-drift opt-in Tier 2)
   verify-output:           { tier: "tier1", provider: null }
   semantic-drift-check:    { tier: "tier2", provider: null }
+
+
+  # --- Week 6 additions
+  outcome-process:         { tier: "tier1", provider: null }
+  funnel-analyze:          { tier: "tier1", provider: null }
+  web-fetch:               { tier: "none",  provider: null }
 
 # Cost guardrails (per-run budget). Run-aborts if exceeded.
 budget:

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "outcome-process output",
+  "type": "object",
+  "required": ["status", "outcome_notes", "suggest_interview_prep", "confidence", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": ["string", "null"],
+      "description": "New canonical status, or null if ambiguous."
+    },
+    "interview_date": {
+      "type": ["string", "null"],
+      "description": "ISO 8601 datetime of scheduled interview/screen, or null."
+    },
+    "interview_type": {
+      "type": ["string", "null"],
+      "enum": ["phone", "video", "onsite", "take-home", null]
+    },
+    "follow_up_date": {
+      "type": ["string", "null"],
+      "description": "ISO 8601 date for follow-up reminder, or null."
+    },
+    "outcome_notes": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "suggest_interview_prep": {
+      "type": "boolean"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

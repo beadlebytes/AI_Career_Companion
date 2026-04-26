@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "normalize-resume output",
+  "type": "object",
+  "required": [
+    "contact", "summary", "core_expertise", "work_history",
+    "education", "skills", "certifications", "story_seeds", "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contact": {
+      "type": "object",
+      "required": ["name", "email", "location"],
+      "additionalProperties": false,
+      "properties": {
+        "name":     { "type": "string" },
+        "email":    { "type": "string" },
+        "phone":    { "type": "string" },
+        "location": { "type": "string" },
+        "linkedin": { "type": "string" },
+        "website":  { "type": "string" }
+      }
+    },
+    "summary":        { "type": "string" },
+    "core_expertise": { "type": "array", "items": { "type": "string" } },
+    "work_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["company", "title", "start", "end", "bullets"],
+        "additionalProperties": false,
+        "properties": {
+          "company":  { "type": "string" },
+          "title":    { "type": "string" },
+          "location": { "type": "string" },
+          "start":    { "type": "string" },
+          "end":      { "type": "string" },
+          "bullets":  { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["institution", "credential"],
+        "additionalProperties": false,
+        "properties": {
+          "institution": { "type": "string" },
+          "credential":  { "type": "string" },
+          "year":        { "type": "string" }
+        }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "required": ["hard_skills", "soft_skills", "tools"],
+      "additionalProperties": false,
+      "properties": {
+        "hard_skills": { "type": "array", "items": { "type": "string" } },
+        "soft_skills": { "type": "array", "items": { "type": "string" } },
+        "tools":       { "type": "array", "items": { "type": "string" } },
+        "domains":     { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "certifications": { "type": "array", "items": { "type": "string" } },
+    "story_seeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "context", "tags"],
+        "additionalProperties": false,
+        "properties": {
+          "title":   { "type": "string" },
+          "context": { "type": "string" },
+          "tags":    { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

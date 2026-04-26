@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ats-score output",
+  "type": "object",
+  "required": [
+    "semantic_score", "verdict", "recovered", "still_missing",
+    "advice", "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "semantic_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "0-100 estimate of semantic JD coverage. Should normally be >= deterministic_score."
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "BORDERLINE", "FAIL"]
+    },
+    "recovered": {
+      "type": "array",
+      "description": "Keywords the deterministic scorer missed that this pass found via synonym/concept match.",
+      "items": {
+        "type": "object",
+        "required": ["keyword", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "keyword":  { "type": "string", "description": "The JD keyword that was originally marked missing." },
+          "evidence": { "type": "string", "description": "Exact phrase from the resume that satisfies the keyword." }
+        }
+      }
+    },
+    "still_missing": {
+      "type": "array",
+      "description": "JD keywords with no honest evidence in the resume (advice for next tailor cycle).",
+      "items": {
+        "type": "object",
+        "required": ["keyword", "priority"],
+        "additionalProperties": false,
+        "properties": {
+          "keyword":   { "type": "string" },
+          "priority":  { "type": "string", "enum": ["high", "medium", "low"] },
+          "fabrication_risk": {
+            "type": "string",
+            "enum": ["none", "low", "medium", "high"],
+            "description": "Risk of fabricating evidence if the tailor agent tries to insert this. 'high' means the agent should flag for human review, not auto-inject."
+          }
+        }
+      }
+    },
+    "advice": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "Actionable instructions for the next tailor cycle.",
+      "items": {
+        "type": "object",
+        "required": ["action", "target", "why"],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["inject", "rewrite", "summary", "drop", "flag", "no-op"],
+            "description": "Verb the tailor agent should perform."
+          },
+          "target": { "type": "string", "description": "Which bullet/section/keyword the action applies to." },
+          "why":    { "type": "string", "description": "One-sentence rationale referencing the JD." }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "One-paragraph human-readable summary, <= 120 words. Pasted into ats-report.md."
+    }
+  }
+}

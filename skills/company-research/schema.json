@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "company-research output",
+  "type": "object",
+  "required": ["culture_signal", "layoff_risk", "summary", "strengths", "red_flags", "hiring_signals", "dossier_md", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "culture_signal":   { "type": "string", "enum": ["Positive", "Mixed", "Caution", "Red Flag"] },
+    "layoff_risk":      { "type": "string", "enum": ["Low", "Medium", "High", "Unknown"] },
+    "glassdoor_rating": { "type": ["number", "null"], "minimum": 0, "maximum": 5 },
+    "summary":          { "type": "string" },
+    "strengths":        { "type": "array", "maxItems": 4, "items": { "type": "string" } },
+    "red_flags":        { "type": "array", "items": { "type": "string" } },
+    "hiring_signals":   { "type": "string" },
+    "dossier_md":       { "type": "string", "minLength": 50 },
+    "notes":            { "type": "string" }
+  }
+}

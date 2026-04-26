@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "bullet-rewrite output",
+  "type": "object",
+  "required": ["rewrites", "summary", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "rewrites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "original", "rewritten", "injected_keywords", "fabrication_risk"],
+        "additionalProperties": false,
+        "properties": {
+          "id":                 { "type": "string" },
+          "original":           { "type": "string" },
+          "rewritten":          { "type": "string" },
+          "injected_keywords":  { "type": "array", "items": { "type": "string" } },
+          "fabrication_risk":   { "enum": ["none", "low", "medium", "high"] },
+          "notes":              { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "Rewritten Summary section (2-3 sentences) targeting this JD."
+    },
+    "notes": { "type": "string" }
+  }
+}

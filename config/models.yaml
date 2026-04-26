@@ -20,7 +20,7 @@ schema_version: 1
 # ─── ACTIVE FAMILY ───────────────────────────────────────────────────────────
 # Default if user.yaml has no override. Run `career config models` to change.
 # Options: claude | claude-cheap | claude-balanced | openai | gemini | local | mock
-active_family: "claude"
+active_family: "claude-cheap"
 
 # ─── FAMILIES ────────────────────────────────────────────────────────────────
 # Each family maps tier1/tier2 to a provider name listed under `providers:`.

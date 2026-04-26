@@ -365,9 +365,12 @@ def cmd_evaluate(args) -> int:
     return {"PASS": 0, "BORDERLINE": 2, "FAIL": 3}.get(result.verdict or "", 1)
 
 
-def cmd_doctor(_args) -> int:
+def cmd_doctor(args) -> int:
     import subprocess
-    p = Path(__file__).parent / "bin" / "health_check.py"
+    root = Path(__file__).parent
+
+    # --- system health check ---
+    p = root / "bin" / "health_check.py"
     proc = subprocess.run([sys.executable, str(p)], input="", text=True, capture_output=True)
     try:
         result = json.loads(proc.stdout.strip())
@@ -377,8 +380,50 @@ def cmd_doctor(_args) -> int:
     print(f"\nAI Career Companion — doctor")
     print(f"  {result.get('message')}")
     for c in result.get("data", {}).get("checks", []):
-        icon = {"ok": "✅", "warn": "⚠️ ", "error": "❌"}.get(c["status"], "?")
+        icon = {"ok": "[+]", "warn": "[!]", "error": "[x]"}.get(c["status"], "?")
         print(f"  {icon} {c['name']:<24} {c['detail']}")
+
+    # --- dependency check ---
+    ep = root / "bin" / "env_setup.py"
+    eproc = subprocess.run([sys.executable, str(ep)],
+                           input=json.dumps({"auto_fix": False}),
+                           text=True, capture_output=True)
+    try:
+        er = json.loads(eproc.stdout.strip())
+    except json.JSONDecodeError:
+        er = None
+    if er:
+        edata = er.get("data", {})
+        missing = edata.get("missing_pip", [])
+        guidance = edata.get("system_guidance", {})
+        print(f"\n  dependencies — {er.get('message')}")
+        for c in edata.get("checks", []):
+            if c["status"] == "ok":
+                continue
+            icon = "[!]" if c["optional"] else "[x]"
+            print(f"  {icon} {c['pip_name']:<24} {c['detail']}")
+        for pkg, steps in guidance.items():
+            print(f"\n  [!] {pkg} — system library missing:")
+            for line in steps.splitlines():
+                print(f"      {line}")
+        fix = getattr(args, "fix", False)
+        if missing and not fix:
+            print(f"\n  Tip: run `career doctor --fix` to auto-install "
+                  f"{len(missing)} missing package(s).")
+        if fix and missing:
+            print("\n  [>] Installing missing packages...")
+            fproc = subprocess.run([sys.executable, str(ep)],
+                                   input=json.dumps({"auto_fix": True}),
+                                   text=True, capture_output=True)
+            try:
+                fr = json.loads(fproc.stdout.strip())
+                for pkg in (fr.get("data", {}).get("installed") or []):
+                    print(f"  [+] installed {pkg}")
+                for err in (fr.get("data", {}).get("install_errors") or []):
+                    print(f"  [x] install error: {err}")
+            except json.JSONDecodeError:
+                print("  [x] env_setup returned malformed output")
+
     return 0 if result.get("success") else 1
 
 
@@ -536,6 +581,46 @@ def cmd_setup(args) -> int:
 
     print("\n" + "=" * 60)
     print("AI Career Companion — first-run setup")
+    print("=" * 60)
+
+    # --- dependency pre-check ---
+    import subprocess as _sp
+    ep = root / "bin" / "env_setup.py"
+    eproc = _sp.run([sys.executable, str(ep)],
+                    input=json.dumps({"auto_fix": False}),
+                    text=True, capture_output=True)
+    try:
+        er = json.loads(eproc.stdout.strip())
+    except json.JSONDecodeError:
+        er = None
+    if er:
+        edata = er.get("data", {})
+        missing = edata.get("missing_pip", [])
+        guidance = edata.get("system_guidance", {})
+        if missing or guidance:
+            print(f"\n[!] Dependency check: {er.get('message')}")
+            if missing:
+                print(f"    Missing pip packages: {', '.join(missing)}")
+                raw = input("    Install now? [Y/n] ").strip().lower()
+                if raw in ("", "y", "yes"):
+                    fproc = _sp.run([sys.executable, str(ep)],
+                                    input=json.dumps({"auto_fix": True}),
+                                    text=True, capture_output=True)
+                    try:
+                        fr = json.loads(fproc.stdout.strip())
+                        for pkg in (fr.get("data", {}).get("installed") or []):
+                            print(f"    [+] installed {pkg}")
+                        for err in (fr.get("data", {}).get("install_errors") or []):
+                            print(f"    [x] {err}")
+                    except json.JSONDecodeError:
+                        pass
+            for pkg, steps in guidance.items():
+                print(f"\n    [!] {pkg} needs a system library to render styled PDFs:")
+                for line in steps.splitlines():
+                    print(f"        {line}")
+        else:
+            print("\n[+] All dependencies OK")
+    print()
     print("=" * 60)
     print("Press Enter to accept the default in [brackets].\n")
 
@@ -1366,6 +1451,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_export.set_defaults(fn=cmd_export)
 
     p_doctor = sub.add_parser("doctor", help="self-diagnostic")
+    p_doctor.add_argument("--fix", action="store_true", help="auto-install missing pip packages")
     p_doctor.set_defaults(fn=cmd_doctor)
 
     p_audit = sub.add_parser("audit", help="vault drift audit")

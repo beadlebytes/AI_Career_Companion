@@ -13,7 +13,7 @@ from textual.containers import Vertical
 from textual.widgets import DataTable, Footer, Header, Static
 
 from .data import ApplicationRow, get_mode_info, load_applications
-from .screens import CommandOutputScreen
+from .screens import CommandOutputScreen, ConfigScreen
 
 ROOT  = Path(__file__).resolve().parents[1]
 VAULT = ROOT / "vault"
@@ -51,6 +51,7 @@ class PipelineApp(App):
         Binding("o",      "run_outcome",      "Outcome"),
         Binding("e",      "run_export",       "Export"),
         Binding("d",      "run_director",     "Director"),
+        Binding("c",      "open_config",      "Settings"),
         Binding("t",      "toggle_theme",     "Theme",   show=False),
         Binding("ctrl+r", "refresh_data",     "Refresh", show=False),
     ]
@@ -221,6 +222,13 @@ class PipelineApp(App):
                 severity="information",
                 timeout=8,
             )
+
+    def action_open_config(self) -> None:
+        """Open the AI provider config screen."""
+        def _on_dismiss(result: object) -> None:
+            # Refresh banner in case the active family changed
+            self._set_mode_banner()
+        self.push_screen(ConfigScreen(), callback=_on_dismiss)
 
     def action_toggle_theme(self) -> None:
         self.dark = not self.dark

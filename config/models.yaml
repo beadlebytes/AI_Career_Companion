@@ -68,6 +68,18 @@ families:
     tier1: "mock"
     tier2: "mock"
 
+  # Claude CLI — uses the claude binary (Pro/Max subscription, no API key needed).
+  claude-cli:
+    description: "Claude CLI (Pro/Max plan). Requires `claude` installed on PATH."
+    tier1: "claude-cli-provider"
+    tier2: "claude-cli-provider"
+
+  # Gemini CLI — uses the gemini binary from npm (no API key needed).
+  gemini-cli:
+    description: "Gemini CLI (subscription plan). Requires `gemini` installed via npm."
+    tier1: "gemini-cli-provider"
+    tier2: "gemini-cli-provider"
+
 # ─── PROVIDERS ───────────────────────────────────────────────────────────────
 # Catalogue of every provider any family can reference.
 # `api_key_env` reads from the environment — never hardcode keys here.
@@ -125,6 +137,22 @@ providers:
   mock:
     adapter: "mock"
     model_id: "mock-1.0"
+    cost_per_1k_input:  0.0
+    cost_per_1k_output: 0.0
+
+  claude-cli-provider:
+    adapter: "claude-cli"
+    binary_name: "claude"
+    model_id: "claude-cli"          # display label only
+    timeout: 180                    # seconds; large because CLI includes network round-trip
+    cost_per_1k_input:  0.0         # subscription-billed, not per-token
+    cost_per_1k_output: 0.0
+
+  gemini-cli-provider:
+    adapter: "gemini-cli"
+    binary_name: "gemini"
+    model_id: "gemini-cli"
+    timeout: 180
     cost_per_1k_input:  0.0
     cost_per_1k_output: 0.0
 

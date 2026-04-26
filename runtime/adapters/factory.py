@@ -21,5 +21,8 @@ def get_adapter(kernel, skill_name: str) -> BaseAdapter | None:
     if adapter_kind == "claude":
         from .claude import ClaudeAdapter
         return ClaudeAdapter(provider_name=resolved["provider_name"], spec=spec)
+    if adapter_kind in ("claude-cli", "gemini-cli"):
+        from .cli import CLIAdapter
+        return CLIAdapter(provider_name=resolved["provider_name"], spec=spec)
     # Stubs for future providers — fail loudly so we add them deliberately.
     raise AdapterError(f"Unknown adapter kind: {adapter_kind!r}. Add a module under runtime/adapters/.")

@@ -91,3 +91,49 @@ DataTable > .datatable--even-row {
     background: #1a4731;
     color: #58d68d;
 }
+
+/* ── Config screen ─────────────────────────────────────────────────── */
+
+#config-status {
+    height: 1;
+    padding: 0 1;
+    background: #16213e;
+    color: #a8d8ea;
+    text-style: bold;
+}
+
+#config-hint {
+    height: 1;
+    padding: 0 1;
+    color: #666666;
+}
+
+#ai-list {
+    height: 1fr;
+    background: #1a1a2e;
+    border: solid #0f3460;
+}
+
+#ai-list > ListItem {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 0 1;
+    height: 2;
+}
+
+#ai-list > ListItem:hover {
+    background: #162447;
+}
+
+#ai-list > ListItem.--highlight {
+    background: #0f3460;
+    color: #ffffff;
+    text-style: bold;
+}
+
+#config-footer {
+    height: 1;
+    padding: 0 1;
+    color: #666666;
+    background: #16213e;
+}

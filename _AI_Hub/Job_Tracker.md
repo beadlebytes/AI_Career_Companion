@@ -30,8 +30,8 @@ WHERE follow_up_date <= date(today) + dur(3 days)
 
 ## 🗒️ Manual Tracking (Backup)
 
-| Company | Role | Status | Tier | ATS Score | Last Contact | Follow-up Due |
-|---------|------|--------|------|-----------|--------------|---------------|
-| Acme Federal Credit Union | Identity Engineer | 📝 Tailored | 0 | — | — | Run `career apply` |
-| Beacon Health Systems | Endpoint Engineer | 📋 Intake Complete | 0 | — | — | Run `career apply` |
-| Smoke Round3 Co | Identity Engineer | 👤 Phone Screen | 0 | 65.0 BORDERLINE | — | 2026-04-30 (fixture) |
+| Company | Role | Slug | Status | ATS | HR | Follow-up Due |
+|---------|------|------|--------|-----|----|---------------|
+| Acme Federal Credit Union | Identity Engineer | `acme-federal-credit-union-identity-engineer` | 📦 Ready to Apply | — | submit | Run `career apply` |
+| Beacon Health Systems | Endpoint Engineer | `beacon-health-systems-endpoint-engineer` | 🔵 Applied | 65.0 BORDERLINE | submit | 2026-05-03 |
+| Smoke Round3 Co | Identity Engineer | `smoke-round3-co-identity-engineer` | 📦 Ready to Apply | 65.0 BORDERLINE | submit | 2026-05-03 (fixture) |

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """career — top-level CLI for AI Career Companion v3.
 
 Subcommands:
@@ -21,6 +22,11 @@ import os
 import sys
 import textwrap
 from pathlib import Path
+
+# Ensure UTF-8 stdout/stderr on Windows so emoji in status fields render correctly
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # Make the repo root importable when invoked as `python career.py ...`
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -496,6 +502,21 @@ def cmd_migrate(args) -> int:
     print(result.get("message"))
     for a in result.get("data", {}).get("actions", []):
         print(f"  [{a['result']}] {a['kind']:<9} {a['from']} -> {a['to']}")
+    return 0
+
+
+def cmd_tui(args) -> int:
+    """Launch the Textual TUI dashboard."""
+    try:
+        from tui.app import run
+    except ImportError as e:
+        if "textual" in str(e).lower():
+            print("[x] Textual not installed. Run: pip install textual")
+        else:
+            print(f"[x] TUI import error: {e}")
+        return 1
+    dark = not getattr(args, "light", False)
+    run(dark=dark)
     return 0
 
 
@@ -1111,7 +1132,7 @@ def cmd_follow_up(args) -> int:
 
 
 def cmd_status(args) -> int:
-    """Print a compact status dashboard for one application slug."""
+    """Print a compact status dashboard for one application slug, or --all for table."""
     import datetime as _dt
     import re
     import yaml
@@ -1119,6 +1140,60 @@ def cmd_status(args) -> int:
     from runtime.kernel import load_kernel
 
     k = load_kernel(mint_run=False)
+
+    # ── --all mode: summary table across every slug ─────────────────────────
+    if getattr(args, "all_slugs", False):
+        apps_dir = k.applications_dir()
+        _FM_RE2  = re.compile(r"^---\n(.*?)\n---\n", re.DOTALL)
+        rows = []
+        for slug_dir in sorted(apps_dir.iterdir()):
+            if not slug_dir.is_dir():
+                continue
+            ja = slug_dir / "Job_Analysis.md"
+            if not ja.is_file():
+                continue
+            try:
+                text = ja.read_text(encoding="utf-8")
+                m2   = _FM_RE2.match(text)
+                fm2  = yaml.safe_load(m2.group(1)) if m2 else {}
+            except Exception:
+                fm2 = {}
+            rows.append({
+                "slug":    slug_dir.name,
+                "company": (fm2.get("company") or slug_dir.name)[:24],
+                "role":    (fm2.get("role")    or "—")[:20],
+                "status":  fm2.get("status") or "—",
+                "ats":     fm2.get("ats_score"),
+                "hr":      (fm2.get("hr_verdict") or "—")[:8],
+                "trust":   fm2.get("red_team_trust_score"),
+                "applied": str(fm2.get("applied_date") or "—"),
+                "followup":str(fm2.get("follow_up_date") or "—"),
+                "fu_sent": bool(fm2.get("follow_up_sent", False)),
+            })
+
+        HDR = "{:<34}  {:<24}  {:<20}  {:>6}  {:>6}  {:>8}  {:>10}  {:>12}"
+        print()
+        print(HDR.format("Slug", "Company", "Role", "ATS", "Trust", "HR", "Applied", "Follow-up"))
+        print("-" * 120)
+        for r in rows:
+            ats_s   = f"{r['ats']:.1f}" if r["ats"] else "—"
+            trust_s = str(r["trust"]) if r["trust"] else "—"
+            fu_tag  = "[sent]" if r["fu_sent"] else ""
+            fu_s    = f"{r['followup']} {fu_tag}".strip()
+            print(HDR.format(
+                r["slug"][:33], r["company"], r["role"],
+                ats_s, trust_s, r["hr"],
+                r["applied"], fu_s[:12],
+            ))
+        print()
+        print(f"  {len(rows)} applications.  Run [career status --slug <slug>] for full detail.")
+        print()
+        return 0
+
+    # ── single-slug mode ─────────────────────────────────────────────────────
+    if not args.slug:
+        print("FAIL: provide --slug <slug> or --all")
+        return 1
     app_dir = k.applications_dir() / args.slug
     if not app_dir.is_dir():
         print(f"FAIL: no application folder found for slug '{args.slug}'")
@@ -1162,23 +1237,23 @@ def cmd_status(args) -> int:
     print(f"\n[STATUS] {fm.get('company', args.slug)} — {fm.get('role', '')} ({args.slug})")
     print("=" * 70)
 
-    # Core fields
-    def _row(label, value, warn=False):
-        tag = "!" if warn else " "
-        print(f"  [{tag}] {label:<28} {value}")
+    # Core fields — plain label: value format ([ ] reserved for file checklist below)
+    def _field(label, value, warn=False):
+        warn_tag = "  [!]" if warn else ""
+        print(f"  {label:<26}  {value}{warn_tag}")
 
-    _row("Status",        fm.get("status") or "—")
-    _row("ATS Score",     f"{fm.get('ats_score') or '—'} ({fm.get('ats_verdict') or '—'})")
-    _row("Match Score",   str(fm.get("match_score") or "—"))
-    _row("HR Verdict",    fm.get("hr_verdict") or "—")
-    _row("Red Team",      f"{fm.get('red_team_verdict') or '—'} "
-                          f"(trust={fm.get('red_team_trust_score') or '—'})")
-    _row("Applied Date",  str(fm.get("applied_date") or "—"),
-         warn=not fm.get("applied_date") and fm.get("status") == "🔵 Applied")
-    _row("Follow-up Due", str(fm.get("follow_up_date") or "—"))
-    _row("Follow-up Sent",str(fm.get("follow_up_sent") or False))
-    _row("Interview Date",str(fm.get("interview_date") or "—"))
-    _row("Interview Ready",str(fm.get("interview_ready") or False))
+    _field("Status",         fm.get("status") or "—")
+    _field("ATS Score",      f"{fm.get('ats_score') or '—'} ({fm.get('ats_verdict') or '—'})")
+    _field("Match Score",    str(fm.get("match_score") or "—"))
+    _field("HR Verdict",     fm.get("hr_verdict") or "—")
+    _field("Red Team",       f"{fm.get('red_team_verdict') or '—'} "
+                             f"(trust={fm.get('red_team_trust_score') or '—'})")
+    _field("Applied Date",   str(fm.get("applied_date") or "—"),
+           warn=not fm.get("applied_date") and fm.get("status") == "🔵 Applied")
+    _field("Follow-up Due",  str(fm.get("follow_up_date") or "—"))
+    _field("Follow-up Sent", str(fm.get("follow_up_sent") or False))
+    _field("Interview Date", str(fm.get("interview_date") or "—"))
+    _field("Interview Ready",str(fm.get("interview_ready") or False))
 
     print()
     print("  Files:")
@@ -1434,9 +1509,11 @@ def build_parser() -> argparse.ArgumentParser:
                              help="list all applications with pending follow-up dates")
     p_follow_up.set_defaults(fn=cmd_follow_up)
 
-    p_status = sub.add_parser("status", help="show compact status dashboard for a slug")
-    p_status.add_argument("--slug", required=True,
+    p_status = sub.add_parser("status", help="per-slug dashboard, or --all for full table")
+    p_status.add_argument("--slug", default=None,
                           help="company_slug (folder under vault/300-Applications/)")
+    p_status.add_argument("--all", dest="all_slugs", action="store_true",
+                          help="print summary table for all slugs")
     p_status.set_defaults(fn=cmd_status)
 
     p_export = sub.add_parser("export", help="export resume/cover-letter to .docx")
@@ -1449,6 +1526,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_export.add_argument("--pdf", action="store_true",
                           help="also export PDF alongside DOCX")
     p_export.set_defaults(fn=cmd_export)
+
+    p_tui = sub.add_parser("tui", help="launch the TUI dashboard")
+    p_tui.add_argument("--light", action="store_true", help="use light theme")
+    p_tui.set_defaults(fn=cmd_tui)
 
     p_doctor = sub.add_parser("doctor", help="self-diagnostic")
     p_doctor.add_argument("--fix", action="store_true", help="auto-install missing pip packages")

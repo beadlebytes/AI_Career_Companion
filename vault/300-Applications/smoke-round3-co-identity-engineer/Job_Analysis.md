@@ -2,7 +2,7 @@
 type: job_analysis
 company: Smoke Round3 Co
 role: Identity Engineer
-company_slug: smoke-round3-co
+company_slug: smoke-round3-co-identity-engineer
 status: 📦 Ready to Apply
 tier: 0
 verdict: Green
@@ -17,7 +17,7 @@ remote: false
 source: LinkedIn
 url: null
 contact_person: null
-jd_file: '[[Applications/smoke-round3-co/JD]]'
+jd_file: '[[Applications/smoke-round3-co-identity-engineer/JD]]'
 follow_up_date: '2026-05-03'
 follow_up_sent: false
 applied_date: null
@@ -267,6 +267,13 @@ run_history:
   cover_letter: false
   packaged: true
   cost_usd: 0.0
+- run_id: run-20260426-130435-5da8c2
+  agent: research
+  started_at: '2026-04-26T19:04:36.200340Z'
+  ended_at: '2026-04-26T19:04:36.200340Z'
+  status: ok
+  culture_signal: Mixed
+  cost_usd: 0.0
 jd_keywords:
   hard_skills:
   - active directory
@@ -309,7 +316,7 @@ bullets_kept: 3
 bullets_rewritten: 3
 bullets_dropped: 2
 ats_verdict: BORDERLINE
-last_run_id: run-20260426-051234-e572fe
+last_run_id: run-20260426-130435-5da8c2
 ats_report: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/smoke-round3-co/ats-report.md
 zip_path: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/smoke-round3-co/smoke-round3-co_application_2026-04-26.zip
 cover_letter_path: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/smoke-round3-co/cover-letter.md
@@ -323,8 +330,8 @@ outcome_log:
   note: Phone screen scheduled; follow-up in 5 business days.
 culture_signal: Mixed
 layoff_risk: Unknown
-research_date: '2026-04-25'
-company_research_path: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/smoke-round3-co/Company_Research.md
+research_date: '2026-04-26'
+company_research_path: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\300-Applications\smoke-round3-co-identity-engineer\Company_Research.md
 hr_verdict: submit
 hr_review_date: '2026-04-25'
 hr_review_path: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/smoke-round3-co/hr-review.md

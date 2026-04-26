@@ -1,18 +1,18 @@
 ---
 type: company_research
-company: Smoke Round3 Co
-research_date: '2026-04-25'
+company: Acme Federal Credit Union
+research_date: '2026-04-26'
 culture_signal: Mixed
 layoff_risk: Unknown
 glassdoor_rating: 3.8
-run_id: run-20260425-184015-13bf46
+run_id: run-20260426-132321-b86d12
 tags:
 - research
 ---
 
 ## Quick Summary
 
-Smoke Round3 Co is a mid-size organization. This role appears to be a growth hire.
+Acme Federal Credit Union is a mid-size organization. This role appears to be a growth hire.
 
 ## Culture Assessment
 
@@ -38,4 +38,4 @@ Active hiring indicated by JD recency.
 
 ## Bottom Line
 
-Proceed with standard diligence. _(mock-130ed141: estimated from JD — no web data available)_
+Proceed with standard diligence. _(mock-3765f23c: estimated from JD — no web data available)_

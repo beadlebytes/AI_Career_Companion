@@ -3,9 +3,9 @@ type: tailored_resume
 schema_version: 1
 company: Acme Federal Credit Union
 role: Identity Engineer
-tailored_at: '2026-04-25T02:03:24.302853Z'
-source_master: /sessions/blissful-relaxed-goldberg/mnt/AI_Career_Companion/vault/200-Profile/Master_Resume.md
-job_analysis_path: /sessions/blissful-relaxed-goldberg/mnt/AI_Career_Companion/vault/300-Applications/acme-federal-credit-union/Job_Analysis.md
+tailored_at: '2026-04-26T23:22:25.323947Z'
+source_master: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\200-Profile\Master_Resume.md
+job_analysis_path: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\300-Applications\acme-federal-credit-union-identity-engineer\Job_Analysis.md
 bullets_kept: 3
 bullets_dropped: 2
 bullets_rewritten: 3

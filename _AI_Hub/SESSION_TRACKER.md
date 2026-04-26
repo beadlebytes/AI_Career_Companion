@@ -546,6 +546,60 @@ career migrate     — v0→v3 migration
 3. **Real LLM run** — set `ANTHROPIC_API_KEY` in environment; the mock adapter auto-disables when a real key is present.
 4. **`career status --all`** — add `--all` flag to show multi-slug table (low effort, high value).
 
+---
+
+## Session: Week 14 — TUI Mock Banner + Sub-Screen Warnings + Slug Bug Discovery
+**Date:** 2026-04-26
+**Model:** claude-sonnet-4-6
+
+### Accomplishments
+
+#### TUI Mock Mode Banner (fixed)
+- **`tui/app.py`** — `Static("", id="mode-banner")` was missing from `compose()` entirely — the widget was in CSS and in `_set_mode_banner()` but never yielded, so `query_one("#mode-banner")` crashed silently. Fixed by: (1) adding `yield Static("", id="mode-banner")` between Header and Vertical in `compose()`, (2) adding `get_mode_info` to the import from `.data`, (3) calling `self._set_mode_banner()` from `on_mount()` before `_populate_table()`. Dashboard now shows amber banner in mock mode.
+
+#### Sub-Screen Mock Warnings (`tui/screens/output.py`)
+- Added `Static("", id="mode-banner")` to `CommandOutputScreen.compose()` — every sub-screen now shows the same amber/green banner as the dashboard.
+- Added `_apply_mode_banner()` method (same pattern as `PipelineApp`) called from `on_mount()`.
+- Added hard warning block printed to the `RichLog` *before* any command output streams when mock mode is active: yellow-on-dark-red bordered block reading "⚠ MOCK MODE — NO AI IS BEING CONTACTED / All output below is pre-canned / fake. Nothing real will happen. / To use real AI: set your API key, then restart the TUI."
+- Lazy-imported `get_mode_info` via a module-level helper function to avoid circular dep at import time.
+
+#### Slug Uniqueness Bug Identified (not yet fixed)
+- `bin/parse_jd.py` line 106: `"company_slug": slugify(company)` — slug is company-only, not company+role.
+- If two JDs from the same company (different roles) are processed, `folder_init.py` silently preserves the first `Job_Analysis.md` and the second role is lost with no error.
+- **Fix (one line):** `"company_slug": slugify(f"{company}-{role}")` in `parse_jd.py`.
+- **Migration needed:** rename 3 existing folders + update `company_slug` field in each `Job_Analysis.md`:
+  - `acme-federal-credit-union` → `acme-federal-credit-union-identity-engineer`
+  - `beacon-health-systems` → `beacon-health-systems-endpoint-engineer`
+  - `smoke-round3-co` → `smoke-round3-co-identity-engineer`
+- **Not yet done** — save for next session, run migration script from PowerShell.
+
+#### TUI Layout Design Discussion
+- Confirmed: live detail pane + filter tabs pattern is NOT copying (it's a universal TUI pattern: htop, lazygit, k9s, mutt all use it).
+- Decision: build **live detail pane** first (high value — can see full data without pushing a screen), skip filter tabs until pipeline has 15+ applications.
+- Detail pane: ~60/40 vertical split, `on_data_table_row_highlighted` fires on cursor move, renders selected `ApplicationRow` as rich formatted text. NOT started this session — hit token limit.
+
+#### CLI Mode Discussion (future)
+- Identified future adapter: `adapter: "claude-cli"` in `models.yaml` — shell out to `claude` CLI subprocess instead of using API key. Uses Pro/Max subscription, no API billing. Requires `claude` CLI installed and authenticated. Would add a 4th mode state: `cli` (blue banner, "using claude CLI").
+
+### Metrics
+- `tui/app.py`: 202 → 203 lines (1 widget added to compose, 1 import, 1 method call)
+- `tui/screens/output.py`: 91 → 130 lines (+39, mode banner + warning block)
+
+### Pipeline State (unchanged from Week 13)
+| Company | Status | ATS | HR | Red Team | Action |
+|---------|--------|-----|----|----------|--------|
+| Acme FCU | 📝 Tailored | — | submit | viable/74 | `career apply --slug acme-federal-credit-union` |
+| Beacon Health | 🔵 Applied | 65.0 BORDERLINE | submit | viable/74 | Follow-up due 2026-05-03 |
+| Smoke Round3 | 📦 Ready to Apply | 65.0 BORDERLINE | submit | viable/74 | Smoke fixture |
+| avadian-credit-union | ORPHAN | — | — | — | Delete or fix |
+
+### Next Session Priority
+1. **Slug migration** — fix `parse_jd.py` line 106, run PowerShell rename on 3 folders, update frontmatter.
+2. **TUI live detail pane** — 60/40 split, `on_data_table_row_highlighted`, rich formatted detail below table.
+3. **TUI filter tabs** — defer until pipeline grows to 15+ applications.
+4. **CLI adapter** — `adapter: "claude-cli"` mode (defer, parking lot).
+5. **Acme apply** — run `career apply --slug acme-federal-credit-union` (needs real API key OR is fine in mock for smoke).
+
 ### Weeks Built (summary)
 - Weeks 1-3: Infrastructure, config, runtime kernel, mock adapter
 - Weeks 4-5: Evaluate agent (ATS loop), Apply agent (full pipeline), package script
@@ -557,3 +611,113 @@ career migrate     — v0→v3 migration
 - Week 11: applied_date auto-set, follow-up --list, DOCX export (career export)
 - Week 12: PDF export (reportlab fallback), wc-check on cover-letter, --pdf flag
 - Week 13: career status dashboard, auto-export in apply (zip now includes DOCX+PDF)
+
+---
+
+## Session: Week 15 — Mock Data Quality + TUI Polish + Slug Migration Completion
+**Date:** 2026-04-26
+**Model:** claude-sonnet-4-6
+
+### Accomplishments
+
+#### Slug Migration (completed)
+- Fixed `parse_jd.py` line 106: `slugify(company)` → `slugify(f"{company} {role}")` — new intakes now generate company-role slugs.
+- Wrote `bin/migrate_slugs.py` — robust migration with CRLF + truncated-file handling. Ran: 3 folders renamed.
+- Discovered existing `Job_Analysis.md` files are truncated (missing closing `---`, CRLF) from prior Edit tool corruption. Fixed by adding robust `_parse_frontmatter()` to `tui/data.py`.
+
+#### TUI Live Detail Pane (completed)
+- `tui/app.py`: `Static(id="detail-pane", markup=True)` inside `#main` below DataTable. `on_data_table_row_highlighted` → `_update_detail()` on every cursor move.
+- `ApplicationRow.detail_markup`: 4-line rich markup — company/role/status, color-coded scores, pay/location/follow-up meta, dim slug/applied footer.
+- `dark.tcss` + `light.tcss`: `#detail-pane { height: 6; }` with border-top.
+- Fixed: `run()` truncated at `PipelineA` — appended tail. Fixed: `detail_markup` placed at module level — moved inside class.
+
+#### Three-Tier JD Fixtures + Role-Aware Mock Adapter
+- `jds/lvt-systems-engineer-iii.md` — real LVT Okta/IAM posting (strong match)
+- `jds/cloudflare-cloud-security-engineer.md` — Meridian Financial Cloud Security (meh)
+- `jds/wavicle-senior-data-engineer.md` — Wavicle Senior Data Engineer (no match)
+- All processed via `career intake` from Cowork window (no PowerShell needed).
+- Added `_role_bucket(user)` helper to `runtime/adapters/mock.py` — classifies "iam"/"security"/"data"/"default".
+- **jd-keywords**: role-appropriate keyword sets per bucket.
+- **ats-score**: base floors — iam=70, security=42, data=16, default=58.
+- **skills-check**: IAM=Green/85, Security=Yellow/54, Data=Hard Pass/28.
+
+### Pipeline State (6 applications)
+| Company | Role | Match | ATS | Status |
+|---------|------|-------|-----|--------|
+| LVT | Systems Engineer III | 85 | — | 📋 Intake Complete |
+| Acme FCU | Identity Engineer | 82 | 65.0 | 📦 Ready to Apply |
+| Smoke Round3 | Identity Engineer | 82 | 65.0 | 📦 Ready to Apply (fixture) |
+| Beacon Health | Endpoint Engineer | 78 | 65.0 | 🔵 Applied |
+| Meridian Financial | Cloud Security Eng | 54 | — | 📋 Intake Complete |
+| Wavicle Data | Senior Data Engineer | 28 | — | 📋 Intake Complete |
+
+### Next Session Priority
+1. **Detail pane redesign** — show file checklist + next action instead of redundant scores.
+2. **Fix `cmd_status` display bug** — `[ ]` on all field labels, not just file checklist.
+3. **Real LLM run** — set `ANTHROPIC_API_KEY`, run `career apply --slug lvt-liveview-technologies-systems-engineer-iii`.
+4. **TUI filter tabs** — defer until pipeline grows further.
+5. **Delete `avadian-credit-union` orphan** from vault/300-Applications/.
+
+---
+
+## Session: Week 16 — TUI Detail Pane Redesign + career status --all + New Keybindings
+**Date:** 2026-04-26
+**Model:** claude-sonnet-4-6
+
+### Accomplishments
+
+#### TUI Detail Pane Redesign (`tui/data.py`)
+- Replaced the 4-line detail pane that showed redundant score columns (Match/ATS/HR/Trust — all visible in the table already) with a more useful layout:
+  - **Line 1:** Company · Role · Status (context anchor, unchanged)
+  - **Line 2:** Compact 8-item file checklist: `✔ JD  ✔ Résumé  ✔ Cover  ✔ ATS  ✔ HR  ✔ RedTeam  ✗ Prep  ✔ Follow-up` (green=present, dim=absent)
+  - **Line 3:** Applied date · Pay · Location · Source (info NOT already in table)
+  - **Line 4:** Next action highlighted in amber (`career apply --slug <slug>`, etc.)
+- Added `files_present: dict | None` field to `ApplicationRow` dataclass.
+- Added file-presence computation in `load_applications()` — checks 8 tracked files per slug dir.
+- Added `_NEXT_ACTION` class-level map in `ApplicationRow` (same status→command logic as `cmd_status`).
+
+#### `cmd_status` Display Bug Fix (`career.py`)
+- The `_row()` helper printed ALL data fields (status, scores, dates) with `[ ]`/`[!]` brackets, making them look like file checklist items. Fixed by renaming to `_field()` and switching to plain `label: value` format with an inline `[!]` warning tag. File checklist section still uses `[x]`/`[ ]` correctly.
+
+#### `career status --all` Flag
+- Added `--all` / `dest="all_slugs"` flag to the `status` subparser. Made `--slug` optional (validated in handler).
+- New `--all` path in `cmd_status`: walks all application folders, extracts frontmatter, prints a columnar summary table (slug, company, role, ATS, trust, HR, applied, follow-up). Example:
+  ```
+  career status --all
+  ```
+- Single-slug mode unchanged. Guard added for `--slug` absent without `--all`.
+
+#### Missing TUI Keybindings (`tui/app.py`)
+- Added 4 new bindings to BINDINGS list and corresponding action methods:
+  - `v` → `action_run_evaluate` → `career evaluate --slug <slug>`
+  - `T` → `action_run_redteam`  → `career red-team --slug <slug>`
+  - `i` → `action_run_interview` → `career interview-prep --slug <slug>`
+  - `o` → `action_run_outcome`  → opens `career status` + fires `notify()` with the outcome command hint (outcome requires a free-text message so can't be invoked directly from TUI without an input widget)
+- Full binding roster now: `q a v s r f h T i o e d` (12 bindings).
+
+#### Orphan Folder
+- `vault/300-Applications/avadian-credit-union/` cannot be deleted via bash or Python (mount blocks `Operation not permitted`). Harmless — `load_applications()` already skips it. Jeff can delete it from Windows Explorer.
+
+### Metrics
+- `tui/data.py`: 403 → 432 lines (+29)
+- `tui/app.py`: 203 → 248 lines (+45)
+- `career.py`: 1519 → 1575 lines (+56)
+- New CLI flags: `career status --all`
+- TUI keybindings: 10 → 14 (added v, T, i, o)
+
+### Smoke Tests
+| Test | Result |
+|------|--------|
+| `career status --all` | 6-row table, all slugs listed |
+| `career status --slug beacon-health-systems-endpoint-engineer` | Clean label: value format, [x]/[ ] only on file checklist |
+| `tui/data.py` AST parse | OK |
+| `tui/app.py` AST parse | OK |
+| `career.py` AST parse | OK |
+| Detail pane preview (6 real slugs) | ✔/✗ checklist + next action rendered correctly for all |
+
+### Next Session Priority
+1. **`career apply --slug acme-federal-credit-union-identity-engineer`** — run full pipeline (hr-review already done, just needs apply+package).
+2. **Fix Acme/Smoke company name in frontmatter** — `company` field shows slug text not display name; update Job_Analysis.md frontmatter for acme and smoke fixture.
+3. **Real LLM run** — set `ANTHROPIC_API_KEY`, run `career apply --slug lvt-liveview-technologies-systems-engineer-iii` end-to-end.
+4. **TUI outcome input widget** — `o` currently opens status + shows a hint; consider a simple Input dialog to capture the outcome message inline.
+5. **`avadian-credit-union` orphan** — delete from Windows Explorer (mount blocks rm).

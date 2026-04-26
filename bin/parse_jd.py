@@ -103,7 +103,7 @@ def parse(params: dict) -> ScriptResult:
     data = {
         "company": company,
         "role": role,
-        "company_slug": slugify(company),
+        "company_slug": slugify(f"{company} {role}"),
         "location": location,
         "remote": remote,
         "salary_listed": salary,

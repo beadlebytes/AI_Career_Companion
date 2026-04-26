@@ -12,9 +12,9 @@ anthropic>=0.30      # Claude adapter
 # openai>=1.30       # uncomment when openai adapter is wired
 # google-generativeai>=0.5  # uncomment when gemini adapter is wired
 
-# --- TUI (round-2 work; install when ready) ----------------------------------
-# textual>=0.60
-# textual-plotext>=0.2
+# --- TUI -----------------------------------------------------------------------
+textual>=0.60
+# textual-plotext>=0.2       # uncomment when charts are added
 
 # --- Dev / test --------------------------------------------------------------
 pytest>=7.4

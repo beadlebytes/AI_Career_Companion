@@ -1,0 +1,93 @@
+/* light.tcss — light theme */
+
+Screen {
+    background: #f5f5f5;
+    color: #1a1a2e;
+}
+
+Header {
+    background: #2c3e50;
+    color: #ecf0f1;
+    text-style: bold;
+    height: 1;
+}
+
+Footer {
+    background: #2c3e50;
+    color: #bdc3c7;
+    height: 1;
+}
+
+#main {
+    height: 1fr;
+    layout: vertical;
+}
+
+#pipeline {
+    height: 1fr;
+    background: #ffffff;
+    color: #1a1a2e;
+    scrollbar-background: #ecf0f1;
+    scrollbar-color: #2c3e50;
+}
+
+DataTable > .datatable--header {
+    background: #2c3e50;
+    color: #ecf0f1;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #3498db;
+    color: #ffffff;
+    text-style: bold;
+}
+
+DataTable > .datatable--hover {
+    background: #d6eaf8;
+}
+
+DataTable > .datatable--even-row {
+    background: #f8f9fa;
+}
+
+#console {
+    height: 10;
+    min-height: 4;
+    background: #2c3e50;
+    color: #2ecc71;
+    border-top: solid #3498db;
+    padding: 0 1;
+    display: none;
+}
+
+#hint-bar {
+    height: 1;
+    background: #ecf0f1;
+    color: #7f8c8d;
+    padding: 0 1;
+}
+
+#detail-pane {
+    height: 6;
+    padding: 0 1;
+    background: #e8edf2;
+    color: #1a1a2e;
+    border-top: solid #2c3e50;
+}
+
+#mode-banner {
+    height: 1;
+    padding: 0 1;
+    text-style: bold;
+}
+
+#mode-banner.mock-banner {
+    background: #f39c12;
+    color: #1a1a1a;
+}
+
+#mode-banner.live-banner {
+    background: #27ae60;
+    color: #ffffff;
+}

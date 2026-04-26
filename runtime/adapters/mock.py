@@ -13,6 +13,33 @@ import re
 from .base import BaseAdapter, ModelCall, ModelResponse
 
 
+
+def _role_bucket(user: str) -> str:
+    """Classify a job role into a scoring bucket from the user prompt text.
+
+    Returns one of: "iam" | "security" | "data" | "default"
+    """
+    u = (user or "").lower()
+    role_m = re.search(r"role:\s*(.+)", u)
+    role_str = role_m.group(1).strip() if role_m else ""
+
+    if any(t in role_str for t in ("identity", "iam", "okta", "sso", "provisioning", "access management")):
+        return "iam"
+    if any(t in role_str for t in ("security engineer", "security analyst", "soc", "siem", "cloud security")):
+        return "security"
+    if any(t in role_str for t in ("data engineer", "analytics engineer", "etl", "data platform")):
+        return "data"
+
+    # Fallback: scan full user text for strong signals
+    if any(kw in u for kw in ("okta", "saml", "oidc", "scim", "sso", "provisioning")):
+        return "iam"
+    if any(kw in u for kw in ("spark", "kafka", "dbt", "snowflake", "airflow", "pyspark", "databricks")):
+        return "data"
+    if any(kw in u for kw in ("siem", "kql", "sentinel", "incident response", "cspm", "vulnerability")):
+        return "security"
+    return "default"
+
+
 class MockAdapter(BaseAdapter):
     name = "mock"
 
@@ -117,18 +144,52 @@ class MockAdapter(BaseAdapter):
             })
         # ----- jd-keywords -----
         if "must_haves" in s and "hard_skills" in s and "low_confidence" in s:
-            return json.dumps({
-                "hard_skills": ["active directory", "entra id", "powershell", "intune", "jamf"],
+            bucket = _role_bucket(user)
+            _kw = {
+                "iam": {
+                    "hard_skills": ["okta", "saml", "oauth", "oidc", "scim", "active directory", "powershell"],
+                    "soft_skills": ["communication", "ownership", "documentation"],
+                    "must_haves": ["okta administration", "sso configuration", "identity lifecycle management"],
+                    "nice_to_haves": ["azure ad / entra id", "aws iam", "scripting automation"],
+                    "seniority_signals": ["senior", "lead", "subject matter expert", "5+ years"],
+                    "domain_keywords": ["iam", "sso", "mfa", "provisioning", "saas integration"],
+                    "certifications": ["okta certified administrator"],
+                    "tools": ["okta", "powershell", "workato", "google workspace", "microsoft 365"],
+                },
+                "security": {
+                    "hard_skills": ["microsoft sentinel", "kql", "azure defender", "cspm", "terraform", "nist"],
+                    "soft_skills": ["analytical thinking", "incident communication", "cross-team collaboration"],
+                    "must_haves": ["siem operations", "cloud security posture management", "incident response"],
+                    "nice_to_haves": ["azure ad conditional access", "pim", "devsecops"],
+                    "seniority_signals": ["senior", "4+ years", "lead"],
+                    "domain_keywords": ["soc", "threat detection", "compliance", "pci-dss", "zero trust"],
+                    "certifications": ["az-500", "sc-200", "cissp", "ccsp"],
+                    "tools": ["sentinel", "defender for cloud", "tenable", "terraform", "python"],
+                },
+                "data": {
+                    "hard_skills": ["apache spark", "pyspark", "kafka", "dbt", "snowflake", "airflow", "python"],
+                    "soft_skills": ["mentorship", "stakeholder communication", "technical leadership"],
+                    "must_haves": ["5+ years data engineering", "pyspark / spark", "cloud data warehouse"],
+                    "nice_to_haves": ["databricks", "delta lake", "mlflow", "rust", "scala"],
+                    "seniority_signals": ["senior", "lead", "5+ years", "architect"],
+                    "domain_keywords": ["etl", "elt", "data pipeline", "data lakehouse", "streaming"],
+                    "certifications": ["databricks certified", "aws data analytics"],
+                    "tools": ["spark", "kafka", "dbt", "snowflake", "airflow", "terraform", "docker"],
+                },
+            }
+            kp = _kw.get(bucket, {
+                "hard_skills": ["active directory", "entra id", "powershell"],
                 "soft_skills": ["communication", "ownership"],
-                "must_haves": ["5+ years identity engineering", "azure ad / entra id"],
-                "nice_to_haves": ["scim", "saml", "scripting"],
+                "must_haves": ["systems engineering experience"],
+                "nice_to_haves": ["cloud familiarity"],
                 "seniority_signals": ["senior", "lead"],
-                "domain_keywords": ["identity", "iam", "sso", "mfa"],
+                "domain_keywords": ["infrastructure", "it operations"],
                 "certifications": [],
-                "tools": ["okta", "intune", "jamf", "powershell"],
-                "low_confidence": False,
-                "notes": "mock-" + digest + ": canned jd-keywords response",
+                "tools": ["powershell", "active directory"],
             })
+            kp["low_confidence"] = False
+            kp["notes"] = f"mock-{digest}: jd-keywords ({bucket} bucket)"
+            return json.dumps(kp)
         # ----- normalize-resume -----
         if "work_history" in s and "story_seeds" in s and "core_expertise" in s:
             return json.dumps({
@@ -236,8 +297,9 @@ class MockAdapter(BaseAdapter):
                     "why": f"JD asks for '{item['keyword']}' — no honest evidence in the resume yet.",
                 })
             advice = advice[:6]
-            # Score: lift the deterministic floor a bit thanks to recoveries.
-            base_score = 65 + (5 * len(recovered))
+            # Score: base varies by role bucket; recoveries lift it further.
+            _floors = {"iam": 70, "security": 42, "data": 16, "default": 58}
+            base_score = _floors.get(_role_bucket(user), 58) + (5 * len(recovered))
             sem_score = min(92, base_score)
             verdict = "PASS" if sem_score >= 85 else "BORDERLINE" if sem_score >= 60 else "FAIL"
             return json.dumps({
@@ -252,16 +314,40 @@ class MockAdapter(BaseAdapter):
             })
         # ----- skills-check -----
         if "verdict" in s and "match_score" in s and "bridge_strategy" in s:
-            return json.dumps({
-                "verdict": "Green",
-                "match_score": 82,
-                "strengths": ["azure ad / entra id", "powershell"],
-                "gaps": [],
-                "bridge_strategy": "Lead with identity/SSO experience.",
-                "confidence": "high",
-                "rationale": "mock-" + digest + ": canned skills-check Green verdict",
-                "hard_pass_triggers": [],
+            bucket = _role_bucket(user)
+            _sc = {
+                "iam": {
+                    "verdict": "Green", "match_score": 85,
+                    "strengths": ["okta administration", "saml/oauth/oidc", "powershell automation", "azure ad / entra id"],
+                    "gaps": ["workato (nice-to-have)", "gcp iam (nice-to-have)"],
+                    "bridge_strategy": "Lead with Okta SME depth and measurable provisioning outcomes.",
+                    "confidence": "high",
+                },
+                "security": {
+                    "verdict": "Yellow", "match_score": 54,
+                    "strengths": ["active directory", "powershell", "azure ad conditional access"],
+                    "gaps": ["siem / kql", "pci-dss compliance programs", "terraform / iac", "vulnerability management"],
+                    "bridge_strategy": "Acknowledge SIEM gap. Frame identity work as security foundation. Show eagerness to grow.",
+                    "confidence": "medium",
+                },
+                "data": {
+                    "verdict": "Hard Pass", "match_score": 28,
+                    "strengths": ["scripting (powershell)", "cloud familiarity"],
+                    "gaps": ["apache spark / pyspark", "kafka", "dbt", "snowflake", "airflow", "data modeling"],
+                    "bridge_strategy": "Not recommended. Core stack has no resume evidence. 12-18 months reskilling required.",
+                    "confidence": "high",
+                },
+            }
+            sc = _sc.get(bucket, {
+                "verdict": "Yellow", "match_score": 65,
+                "strengths": ["infrastructure background", "scripting"],
+                "gaps": ["role-specific tooling not clearly matched"],
+                "bridge_strategy": "Clarify alignment during screening call.",
+                "confidence": "medium",
             })
+            sc["rationale"] = f"mock-{digest}: skills-check ({bucket} bucket)"
+            sc["hard_pass_triggers"] = []
+            return json.dumps(sc)
         # ----- cover-letter-write -----
         if "cover_letter_body" in s and "anchor_stories" in s and "tone" in s:
             # Extract company/role from user prompt for a slightly realistic letter

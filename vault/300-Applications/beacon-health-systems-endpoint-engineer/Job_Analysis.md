@@ -2,13 +2,13 @@
 type: job_analysis
 company: Beacon Health Systems
 role: Endpoint Engineer
-company_slug: beacon-health-systems
-status: 🔵 Applied
+company_slug: beacon-health-systems-endpoint-engineer
+status: 📦 Ready to Apply
 tier: 0
 verdict: PASS
 match_score: 78
 ats_score: 65.0
-ats_cycles: 1
+ats_cycles: 2
 salary_target: ''
 salary_floor: 110000
 salary_listed: $125,000 - $145,000
@@ -17,7 +17,7 @@ remote: true
 source: LinkedIn
 url: null
 contact_person: null
-jd_file: '[[Applications/beacon-health-systems/JD]]'
+jd_file: '[[Applications/beacon-health-systems-endpoint-engineer/JD]]'
 follow_up_date: '2026-05-03'
 follow_up_sent: false
 applied_date: '2026-04-26'
@@ -90,7 +90,17 @@ run_history:
   outcome_message: submitted application today
   outcome_notes: Application status updated.
   cost_usd: 0.0
-tailored_resume: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/beacon-health-systems/resume-tailored.md
+- run_id: run-20260426-030759-988ec3
+  agent: apply
+  started_at: '2026-04-26T09:08:02.259525Z'
+  ended_at: '2026-04-26T09:08:02.259525Z'
+  status: ok
+  verdict: BORDERLINE
+  ats_score: 65.0
+  cover_letter: true
+  packaged: true
+  cost_usd: 0.0
+tailored_resume: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\300-Applications\beacon-health-systems\resume-tailored.md
 bullets_kept: 3
 bullets_rewritten: 3
 bullets_dropped: 2
@@ -127,10 +137,10 @@ jd_keywords:
   - endpoint security
   - enterprise mobility
 ats_verdict: BORDERLINE
-last_run_id: run-20260426-022138-f659f8
-ats_report: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/beacon-health-systems/ats-report.md
-cover_letter_path: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/beacon-health-systems/cover-letter.md
-zip_path: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/beacon-health-systems/beacon-health-systems_application_2026-04-26.zip
+last_run_id: run-20260426-030759-988ec3
+ats_report: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\300-Applications\beacon-health-systems\ats-report.md
+cover_letter_path: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\300-Applications\beacon-health-systems\cover-letter.md
+zip_path: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\300-Applications\beacon-health-systems\beacon-health-systems_application_2026-04-26.zip
 hr_verdict: submit
 hr_review_date: '2026-04-26'
 hr_review_path: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/beacon-health-systems/hr-review.md

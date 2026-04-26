@@ -3,9 +3,9 @@ type: tailored_resume
 schema_version: 1
 company: Beacon Health Systems
 role: Endpoint Engineer
-tailored_at: '2026-04-26T00:21:25.881866Z'
-source_master: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/200-Profile/Master_Resume.md
-job_analysis_path: /sessions/amazing-great-tesla/mnt/AI_Career_Companion/vault/300-Applications/beacon-health-systems/Job_Analysis.md
+tailored_at: '2026-04-26T09:08:00.557632Z'
+source_master: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\200-Profile\Master_Resume.md
+job_analysis_path: C:\Users\jbeadle\Documents\Projects\AI\AI_Career_Companion\vault\300-Applications\beacon-health-systems\Job_Analysis.md
 bullets_kept: 3
 bullets_dropped: 2
 bullets_rewritten: 3
